@@ -54,7 +54,7 @@ const kit = (path: string) => url(`/assets/${path}`);
         try { t = localStorage.getItem('theme'); } catch {}
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = t;
-        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#051220' : '#f9ecd5');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#151830' : '#f9ecd5');
       })();
     </script>
 
@@ -71,17 +71,16 @@ const kit = (path: string) => url(`/assets/${path}`);
     <link rel="stylesheet" href={kit('icons/icon.css')} />
     {moment && <link rel="stylesheet" href={kit('moments/photo-chapters/moment.css')} />}
     <style is:inline>
-      /* The client's two Figma ramps.
-         Light (sand): #F9ECD5 #E2C276 #B69C5E #8C7747 #645531 #3F341C #1D170A
-         Navy:         #D5E2F9 #96BCF1 #4D97E3 #3972AD #254E79 #132E49 #051220
-         Light mode: sand grounds, navy text. Dark mode: navy grounds, sand text.
-         Surface #F1DCAC is the tint between the sand ramp's first two steps.
-         Every text pair is 5:1 or more. */
+      /* Monochrome, from the client's Figma ramps: each mode uses one ramp only.
+         Light (sand):  #F9ECD5 #E2C276 #B69C5E #8C7747 #645531 #3F341C #1D170A
+         Dark (indigo): #EFF0F7 #C4C7E1 #9A9ECB #7178B4 #4C5492 #2F355F #151830
+         Surfaces #F1DCAC and #DADCEC are tints between a ramp's first two steps.
+         Text pairs are 6:1 or more; the band and accents stay inside the ramp. */
       :root {
-        --p-bg: #f9ecd5; --p-surface: #f1dcac; --p-ink: #132e49; --p-muted: #254e79;
-        --p-accent: #254e79; --p-accent-ink: #f9ecd5; --p-action: #132e49; --p-action-ink: #f9ecd5;
-        --p-inv-bg: #132e49; --p-inv-surface: #254e79; --p-inv-ink: #f9ecd5; --p-inv-muted: #e2c276;
-        --p-inv-accent: #e2c276; --p-inv-accent-ink: #132e49; --p-inv-action: #f9ecd5; --p-inv-action-ink: #132e49;
+        --p-bg: #f9ecd5; --p-surface: #f1dcac; --p-ink: #1d170a; --p-muted: #645531;
+        --p-accent: #645531; --p-accent-ink: #f9ecd5; --p-action: #3f341c; --p-action-ink: #f9ecd5;
+        --p-inv-bg: #3f341c; --p-inv-surface: #645531; --p-inv-ink: #f9ecd5; --p-inv-muted: #e2c276;
+        --p-inv-accent: #e2c276; --p-inv-accent-ink: #1d170a; --p-inv-action: #f9ecd5; --p-inv-action-ink: #1d170a;
         --font-display: "Source Serif 4", Georgia, serif;
         --font-text: "Libre Franklin", system-ui, sans-serif;
         --display-weight: 400;
@@ -90,10 +89,10 @@ const kit = (path: string) => url(`/assets/${path}`);
       }
       :root[data-theme="dark"] {
         color-scheme: dark;
-        --p-bg: #051220; --p-surface: #132e49; --p-ink: #f9ecd5; --p-muted: #e2c276;
-        --p-accent: #e2c276; --p-accent-ink: #051220; --p-action: #f9ecd5; --p-action-ink: #051220;
-        --p-inv-bg: #f9ecd5; --p-inv-surface: #f1dcac; --p-inv-ink: #132e49; --p-inv-muted: #254e79;
-        --p-inv-accent: #254e79; --p-inv-accent-ink: #f9ecd5; --p-inv-action: #132e49; --p-inv-action-ink: #f9ecd5;
+        --p-bg: #151830; --p-surface: #2f355f; --p-ink: #eff0f7; --p-muted: #c4c7e1;
+        --p-accent: #9a9ecb; --p-accent-ink: #151830; --p-action: #eff0f7; --p-action-ink: #151830;
+        --p-inv-bg: #eff0f7; --p-inv-surface: #dadcec; --p-inv-ink: #151830; --p-inv-muted: #4c5492;
+        --p-inv-accent: #4c5492; --p-inv-accent-ink: #eff0f7; --p-inv-action: #2f355f; --p-inv-action-ink: #eff0f7;
       }
     </style>
     <script is:inline>
