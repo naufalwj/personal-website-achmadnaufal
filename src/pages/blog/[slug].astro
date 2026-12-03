@@ -1,0 +1,74 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cover from '../../components/Cover.astro';
+import ArrowLink from '../../components/ArrowLink.astro';
+import { formatDate, getPosts, readingTime } from '../../utils/content';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, category, cover, coverAlt, draft } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={title} description={description} ogType="article">
+  <article class="container section entry">
+    <ArrowLink href="/blog/" back>All posts</ArrowLink>
+    <header class="entry__header">
+      <div class="entry__meta">
+        <span class="tag">{category}</span>
+        {draft && <span class="tag">Draft</span>}
+        <span class="text-small">
+          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          {updatedDate && (
+            <>
+              {' '}· Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+            </>
+          )}
+          {' '}· {readingTime(post.body)} min read
+        </span>
+      </div>
+      <h1 class="h2">{title}</h1>
+      <p class="text-medium">{description}</p>
+    </header>
+    {cover && <Cover image={cover} alt={coverAlt} label={title} ratio="16 / 9" sizes="(max-width: 1440px) 100vw, 1312px" widths={[800, 1312, 2000]} eager />}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .entry {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .entry__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 48rem;
+  }
+
+  .entry__header h1 {
+    color: var(--color-heading);
+  }
+
+  .entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+</style>

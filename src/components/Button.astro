@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { url } from '../utils/url';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'href'> {
+  href: string;
+  variant?: 'primary' | 'secondary';
+}
+
+const { href, variant = 'primary', class: className, ...rest } = Astro.props;
+---
+
+<a href={url(href)} class:list={['button', `button--${variant}`, className]} {...rest}>
+  <slot />
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--color-border);
+    font-size: var(--text-regular);
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .button--primary {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .button--primary:hover {
+    background: var(--color-heading);
+    border-color: var(--color-heading);
+  }
+
+  .button--secondary {
+    background: transparent;
+    color: var(--color-text);
+  }
+
+  .button--secondary:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+</style>

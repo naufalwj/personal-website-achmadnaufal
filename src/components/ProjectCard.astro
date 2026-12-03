@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+import ArrowLink from './ArrowLink.astro';
+import { url } from '../utils/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const href = `/projects/${project.id}/`;
+const { title, summary, tags, cover, coverAlt, date, draft } = project.data;
+---
+
+<article class="project-card">
+  <a href={url(href)} tabindex="-1" aria-hidden="true" class="project-card__media">
+    <Cover image={cover} alt={coverAlt} label={title} ratio="4 / 3" sizes="(max-width: 767px) 100vw, 50vw" />
+  </a>
+  <div class="project-card__body">
+    <div class="project-card__info">
+      <span class="text-small project-card__year">{date.getFullYear()}</span>
+      {tags.slice(0, 3).map((tag) => <span class="tag">{tag}</span>)}
+      {draft && <span class="tag">Draft</span>}
+    </div>
+    <h3 class="h5"><a href={url(href)}>{title}</a></h3>
+    <p>{summary}</p>
+  </div>
+  <ArrowLink href={href} context={title}>View project</ArrowLink>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .project-card__media {
+    display: block;
+    width: 100%;
+  }
+
+  .project-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .project-card__info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-card__year {
+    font-weight: 600;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

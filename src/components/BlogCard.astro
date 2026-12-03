@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+import ArrowLink from './ArrowLink.astro';
+import { readingTime } from '../utils/content';
+import { url } from '../utils/url';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const href = `/blog/${post.id}/`;
+const minutes = readingTime(post.body);
+---
+
+<article class="blog-card">
+  <a href={url(href)} tabindex="-1" aria-hidden="true" class="blog-card__media">
+    <Cover image={post.data.cover} alt={post.data.coverAlt} label={post.data.title} ratio="405 / 300" />
+  </a>
+  <div class="blog-card__body">
+    <div class="blog-card__info">
+      <span class="tag">{post.data.category}</span>
+      <span class="text-small blog-card__meta">{minutes} min read</span>
+      {post.data.draft && <span class="tag">Draft</span>}
+    </div>
+    <h3 class="h5"><a href={url(href)}>{post.data.title}</a></h3>
+    <p>{post.data.description}</p>
+  </div>
+  <ArrowLink href={href} context={post.data.title}>Read more</ArrowLink>
+</article>
+
+<style>
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .blog-card__media {
+    display: block;
+    width: 100%;
+  }
+
+  .blog-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .blog-card__info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .blog-card__meta {
+    font-weight: 600;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

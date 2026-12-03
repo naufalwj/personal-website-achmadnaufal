@@ -1,29 +1,57 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { url, formatDate, readTime, getPosts } from '../../lib';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getPosts } from '../../utils/content';
 
 const posts = await getPosts();
 ---
 
-<Base title="Blog" description="Writing on data, analytics, and engineering by Naufal.">
-  <section class="section container">
-    <h1>Blog</h1>
-    <div class="list" style="margin-top:3rem">
-      {
-        posts.map((p) => (
-          <article class="list-item">
-            <a href={url(`/blog/${p.id}/`)}>
-              <div class="meta">
-                <span class="tag">{p.data.category}</span>
-                <span class="muted">{formatDate(p.data.date)} · {readTime(p.body)}</span>
-              </div>
-              <h3>{p.data.title}</h3>
-              <p class="muted">{p.data.description}</p>
-            </a>
-          </article>
-        ))
-      }
-      {posts.length === 0 && <p class="muted">Posts coming soon.</p>}
-    </div>
+<BaseLayout title="Blog" description="Notes on data, analytics, and business intelligence by Achmad Naufal.">
+  <PageHeader
+    tagline="Blog"
+    title="Notes on data, analytics & BI"
+    description="Write-ups on dashboards, ETL pipelines, and turning data into decisions."
+  />
+  <section class="container section grid-section" aria-label="All posts">
+    {
+      posts.length > 0 ? (
+        <div class="grid">
+          {posts.map((post) => (
+            <BlogCard post={post} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">The first posts are on their way. Check back soon.</p>
+      )
+    }
   </section>
-</Base>
+</BaseLayout>
+
+<style>
+  .grid-section {
+    padding-top: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem 2rem;
+  }
+
+  .empty {
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 991px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

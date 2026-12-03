@@ -1,111 +1,343 @@
 ---
-import Base from '../layouts/Base.astro';
-import { SITE } from '../lib';
-
-const stack = {
-  Languages: ['Python', 'SQL', 'R'],
-  'Data & Cloud': ['PostgreSQL', 'MySQL', 'Google BigQuery', 'GCP', 'Microsoft Azure', 'Amazon S3', 'Firebase', 'PySpark'],
-  Visualization: ['Tableau', 'Power BI', 'Looker Studio', 'Metabase', 'Google Analytics', 'Excel / Sheets'],
-  'Tools & Platforms': ['GitHub', 'Heroku', 'Jira', 'Confluence', 'Airtable', 'Mixpanel', 'Algolia', 'Zendesk', 'Google Ads', 'Meta Ads', 'GMC', 'GSC'],
-};
-
-const experience = [
-  {
-    role: 'Data Analyst',
-    org: 'Novelship',
-    period: '2022 – Present',
-    points: [
-      'Owned ~85% of the data handled by the data team; built 70+ Python ETL jobs integrating 15+ sources.',
-      'Designed 50+ automated reporting pipelines, giving 5+ departments faster insights.',
-      'Built ads data ETL from 5+ sources, supporting a >200% sales increase in peak season.',
-      'Supported fraud detection with finance: 1,000+ fraudulent sales flagged, >25k SGD saved.',
-      'Automated customer-service reporting, doubling the team’s efficiency.',
-      'Built and maintain 30+ Tableau dashboards used in daily and weekly meetings.',
-    ],
-  },
-  {
-    role: 'Junior Data Scientist',
-    org: 'AsetKu',
-    period: '2021 – 2022',
-    points: [
-      'Built an NLP Telegram bot flagging abusive messages (80% accuracy, 1,000+ messages/day), cutting abuse reports by 90%.',
-      'Built an Apache Superset dashboard on customer behavior, saving 10 hours of analysis per week.',
-      'Built broadcast tooling reaching 20k+ users per day across 5 groups.',
-      'Automated Google Sheets reporting on 20k+ users’ interaction patterns for targeted marketing.',
-    ],
-  },
-  {
-    role: 'Master Teacher, Mathematics',
-    org: 'Ruangguru',
-    period: '2021',
-    points: ['Created 200+ math video discussions accessed by over 1 million students.'],
-  },
-];
-
-const education = [
-  {
-    title: 'Hacktiv8 — Data Science Bootcamp',
-    period: '2021',
-    detail: 'Intensive 12-week bootcamp (score 94.21). Final project: weapon image detection with a pretrained ResNet50 model.',
-  },
-  {
-    title: 'Universitas Negeri Malang — BS Mathematics',
-    period: '2017',
-    detail: 'GPA 3.59. Final project: a checkers game using the alpha-beta pruning algorithm, published in the INTENSIF journal (2021).',
-  },
-];
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { techStack, experience, education } from '../data/about';
+import { CONTACT, SITE } from '../consts';
+import emailIcon from '../assets/icons/email.png';
+import linkedinIcon from '../assets/icons/linkedin.png';
 ---
 
-<Base title="About" description="Experience, education, and tech stack of Achmad Naufal Wijaya J.">
-  <section class="section container">
-    <h1>About</h1>
-    <p class="muted" style="max-width:44rem">
-      I build ELT pipelines, data models, and dashboards that help teams make decisions faster. Based in Malang, Indonesia.
-    </p>
+<BaseLayout
+  title="About"
+  description="Tech stack, experience, and education of Achmad Naufal, Data Analyst from Indonesia."
+>
+  <PageHeader
+    tagline="About"
+    title="Hi, I’m Naufal, Data Analyst from Indonesia"
+    description={SITE.description}
+  >
+    <nav class="about-toc" aria-label="On this page">
+      <a href="#tech-stack">Tech Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </PageHeader>
 
-    <h2 style="margin-top:4rem">Experience</h2>
-    {
-      experience.map((e) => (
-        <div class="about-grid">
-          <div>
-            <strong>{e.org}</strong>
-            <div class="muted small">{e.period}</div>
+  <!-- About - Skill -->
+  <section id="tech-stack" class="container section about-section" aria-labelledby="stack-title">
+    <h2 id="stack-title" class="h2">Tech Stack</h2>
+    <dl class="stack">
+      {
+        techStack.map(({ group, items }) => (
+          <div class="stack__group">
+            <dt class="tagline">{group}</dt>
+            <dd>
+              <ul class="stack__items">
+                {items.map((item) => (
+                  <li class="tag">{item}</li>
+                ))}
+              </ul>
+            </dd>
           </div>
-          <div>
-            <h3>{e.role}</h3>
-            <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
-          </div>
-        </div>
-      ))
-    }
+        ))
+      }
+    </dl>
+  </section>
 
-    <h2 style="margin-top:4rem">Education</h2>
-    {
-      education.map((e) => (
-        <div class="about-grid">
-          <div class="muted small">{e.period}</div>
-          <div>
-            <h3>{e.title}</h3>
-            <p class="muted" style="margin:0">{e.detail}</p>
-          </div>
-        </div>
-      ))
-    }
+  <!-- About - Experience -->
+  <section id="experience" class="container section about-section" aria-labelledby="exp-title">
+    <h2 id="exp-title" class="h2">Experience</h2>
+    <ol class="timeline">
+      {
+        experience.map((job) => (
+          <li class="timeline__item">
+            <div class="timeline__logo">
+              <Image src={job.logo} alt={job.logoAlt} width={160} densities={[1, 2]} />
+            </div>
+            <div class="timeline__body">
+              <div class="timeline__head">
+                <h3 class="h5">
+                  {job.role}
+                  <span class="timeline__company">, {job.company}</span>
+                </h3>
+                <p class="timeline__period">{job.period}</p>
+              </div>
+              {job.points.length > 1 ? (
+                <ul class="timeline__points">
+                  {job.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{job.points[0]}</p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 
-    <h2 style="margin-top:4rem">Tech Stack</h2>
-    {
-      Object.entries(stack).map(([group, items]) => (
-        <div class="about-grid">
-          <strong>{group}</strong>
-          <div class="chips">{items.map((i) => <span>{i}</span>)}</div>
-        </div>
-      ))
-    }
-
-    <h2 style="margin-top:4rem" id="contact">Let’s work together</h2>
-    <div class="contact">
-      <div><strong>Email</strong><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
-      <div><strong>LinkedIn</strong><br /><a href={SITE.linkedin} target="_blank" rel="noopener">linkedin.com/in/achmadnaufalwj</a></div>
+  <!-- About - Education -->
+  <section id="education" class="container section about-section" aria-labelledby="edu-title">
+    <h2 id="edu-title" class="h2">Education</h2>
+    <div class="edu">
+      {
+        education.map((item) => (
+          <article class="edu__card">
+            <div class="edu__logo">
+              <Image src={item.logo} alt={item.logoAlt} height={50} densities={[1, 2]} />
+            </div>
+            <div class="edu__head">
+              <h3 class="h5">{item.school}</h3>
+              <p class="timeline__period">{item.year}</p>
+            </div>
+            <p class="edu__credential">{item.credential}</p>
+            <p>{item.description}</p>
+            <p>
+              <strong>Final Project:</strong> {item.finalProject}
+            </p>
+          </article>
+        ))
+      }
     </div>
   </section>
-</Base>
+
+  <!-- Contact (email + LinkedIn only) -->
+  <section id="contact" class="container section contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="h2">Do you want to connect and work together?</h2>
+    <ul class="contact__list">
+      <li>
+        <Image src={emailIcon} alt="" width={40} height={40} densities={[1, 2]} />
+        <div>
+          <p class="tagline">E-mail</p>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </div>
+      </li>
+      <li>
+        <Image src={linkedinIcon} alt="" width={40} height={40} densities={[1, 2]} />
+        <div>
+          <p class="tagline">LinkedIn</p>
+          <a href={CONTACT.linkedin.href} rel="noopener" target="_blank">
+            {CONTACT.linkedin.label}<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .about-toc a {
+    text-underline-offset: 3px;
+  }
+
+  .about-section {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    border-top: 1px solid var(--color-neutral-light);
+    scroll-margin-top: var(--nav-height);
+  }
+
+  /* Tech stack */
+  .stack {
+    margin: 0;
+    display: grid;
+    gap: 2rem;
+  }
+
+  .stack__group {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: 1rem 2rem;
+    align-items: start;
+  }
+
+  .stack__group dt {
+    padding-top: 0.25rem;
+  }
+
+  .stack__group dd {
+    margin: 0;
+  }
+
+  .stack__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .stack__items .tag {
+    font-weight: 400;
+    font-size: var(--text-regular);
+    padding: 0.375rem 0.75rem;
+  }
+
+  /* Experience */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .timeline__logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+    padding: 1rem;
+    border: 1px solid var(--color-neutral-light);
+  }
+
+  .timeline__logo img {
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .timeline__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 48rem;
+  }
+
+  .timeline__head,
+  .edu__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .timeline__company {
+    font-weight: 400;
+  }
+
+  .timeline__period {
+    font-size: var(--text-small);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .timeline__points {
+    margin: 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* Education */
+  .edu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .edu__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+  }
+
+  .edu__logo {
+    height: 3.125rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu__logo img {
+    height: 100%;
+    width: auto;
+  }
+
+  .edu__credential {
+    font-weight: 700;
+  }
+
+  /* Contact */
+  .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem 5rem;
+    border-top: 1px solid var(--color-neutral-light);
+    scroll-margin-top: var(--nav-height);
+  }
+
+  .contact h2 {
+    color: var(--color-heading);
+  }
+
+  .contact__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact__list li {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .contact__list .tagline {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-bottom: 0.25rem;
+  }
+
+  .contact__list a {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 767px) {
+    .stack__group,
+    .timeline__item,
+    .edu,
+    .contact {
+      grid-template-columns: 1fr;
+    }
+
+    .timeline__item {
+      gap: 1.25rem;
+    }
+
+    .timeline__logo {
+      width: 7rem;
+    }
+
+    .edu__card {
+      padding: 1.5rem;
+    }
+  }
+</style>

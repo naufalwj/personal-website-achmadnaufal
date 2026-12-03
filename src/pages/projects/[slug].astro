@@ -1,0 +1,96 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cover from '../../components/Cover.astro';
+import ArrowLink from '../../components/ArrowLink.astro';
+import { getProjects } from '../../utils/content';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, tags, cover, coverAlt, date, repo, demo, draft } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={title} description={summary} ogType="article">
+  <article class="container section entry">
+    <ArrowLink href="/projects/" back>All projects</ArrowLink>
+    <header class="entry__header">
+      <div class="entry__meta">
+        <span class="text-small"><strong>{date.getFullYear()}</strong></span>
+        {tags.map((tag) => <span class="tag">{tag}</span>)}
+        {draft && <span class="tag">Draft</span>}
+      </div>
+      <h1 class="h2">{title}</h1>
+      <p class="text-medium">{summary}</p>
+      {
+        (repo || demo) && (
+          <div class="entry__links">
+            {demo && (
+              <a class="entry__button" href={demo} rel="noopener" target="_blank">
+                Live demo<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            )}
+            {repo && (
+              <a class="entry__button entry__button--ghost" href={repo} rel="noopener" target="_blank">
+                Source code<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+    {cover && <Cover image={cover} alt={coverAlt} label={title} ratio="16 / 9" sizes="(max-width: 1440px) 100vw, 1312px" widths={[800, 1312, 2000]} eager />}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .entry {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .entry__header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 48rem;
+  }
+
+  .entry__header h1 {
+    color: var(--color-heading);
+  }
+
+  .entry__meta,
+  .entry__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .entry__button {
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-text);
+    color: var(--color-bg);
+    text-decoration: none;
+  }
+
+  .entry__button--ghost {
+    background: transparent;
+    color: var(--color-text);
+  }
+</style>

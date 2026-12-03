@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Logo from './Logo.astro';
+import { CONTACT, NAV_LINKS, SITE } from '../consts';
+import { url } from '../utils/url';
+import emailIcon from '../assets/icons/email.png';
+import linkedinIcon from '../assets/icons/linkedin.png';
+
+const year = new Date().getFullYear();
+const links = NAV_LINKS.filter((link) => link.href !== '/');
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__top">
+      <Logo />
+      <ul class="footer__links" aria-label="Footer">
+        {
+          links.map((link) => (
+            <li>
+              <a href={url(link.href)}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="footer__contact" aria-label="Contact">
+        <li>
+          <a href={`mailto:${CONTACT.email}`}>
+            <Image src={emailIcon} alt="" width={20} height={20} densities={[1, 2]} />
+            <span>{CONTACT.email}</span>
+          </a>
+        </li>
+        <li>
+          <a href={CONTACT.linkedin.href} rel="noopener" target="_blank">
+            <Image src={linkedinIcon} alt="" width={20} height={20} densities={[1, 2]} />
+            <span>LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <p class="footer__credits">© {year} {SITE.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: 3rem 2rem;
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .footer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer__links,
+  .footer__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer__links a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .footer__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+
+  .footer a:hover span,
+  .footer__links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer__credits {
+    font-size: var(--text-small);
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-neutral-light);
+  }
+
+  @media (max-width: 767px) {
+    .footer__top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
