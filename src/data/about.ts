@@ -63,12 +63,9 @@ export const experience: Experience[] = [
     logo: novelship,
     logoAlt: 'Novelship logo',
     points: [
-      'Owned and managed ~85% of the data handled by the data team and developed 70+ Python ETL jobs to integrate data from 15+ sources. Leveraging this data, I designed and implemented 50+ automated script reporting pipelines, empowering 5+ departments with faster and more efficient data insights.',
-      'Responsible for ETL work to assist businesses in maximizing their ads potential from 5+ sources. With my contribution, the business managed to increase sales by >200% during peak season.',
-      'Worked closely with the finance team to support the detection of potential fraudulent sales. With my contribution, the data team was able to detect over 1000+ fraudulent sales and managed to save >25k SGD.',
-      'Collaborated with the customer service team to automate manual reporting processes, doubling efficiency and reducing workload.',
-      'Designed automated data extraction and reporting solutions, helping the team access insights 2 times faster and focus on delivering better customer support.',
-      'Built and maintained 30+ Tableau dashboards used in weekly and daily meetings, including our main PC123 dashboard, providing clear insights for decision-making. These dashboards enable the business to confidently analyze performance and identify trends 2 times faster, helping management respond quickly to opportunities and challenges.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     ],
   },
   {
@@ -78,10 +75,9 @@ export const experience: Experience[] = [
     logo: asetku,
     logoAlt: 'AsetKu logo',
     points: [
-      'Developed a Telegram bot utilizing NLP algorithms to successfully identify and flag abusive messages with an accuracy rate of 80%, processing over 1000 messages daily and reducing user reports of abuse by 90%.',
-      'Built a data visualization dashboard with Apache Superset to analyze customer behavior, which reduced analysis time by 10 hours per week.',
-      'Developed Telegram bot tools that increased message broadcasting efficiency by 90%, reaching over 20k+ users per day across 5 groups.',
-      'Created a detailed automated Google Spreadsheet report on the interaction patterns of 20k+ Telegram users using the Google Sheets API, leading to a 95% increase in targeted marketing.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     ],
   },
   {
@@ -91,7 +87,7 @@ export const experience: Experience[] = [
     logo: ruangguru,
     logoAlt: 'Ruangguru logo',
     points: [
-      'Created over 200+ video discussions on beginner-to-advanced math problems, which were accessed by over 1 million junior and senior high school students, resulting in a significant improvement in their math scores.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
     ],
   },
 ];
