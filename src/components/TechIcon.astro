@@ -105,7 +105,10 @@ if (!markup) color = badgeColor;
     markup ? (
       <span class="tech__icon" set:html={markup} />
     ) : (
-      <span class="tech__badge" aria-hidden="true">{abbr}</span>
+      <svg class="tech__badge" viewBox="0 0 48 32" aria-hidden="true">
+        <rect width="48" height="32" rx="6" fill={color} />
+        <text x="24" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui, sans-serif">{abbr}</text>
+      </svg>
     )
   }
   <span class="tech__tip" role="tooltip">{name}</span>
@@ -119,7 +122,7 @@ if (!markup) color = badgeColor;
     width: 64px;
     height: 64px;
     border: 1px solid #e6e6e6;
-    border-radius: 14px;
+    border-radius: var(--r-md, 12px);
     background: #fff;
     color: #222;
     cursor: default;
@@ -142,16 +145,8 @@ if (!markup) color = badgeColor;
     height: 100%;
   }
   .tech__badge {
-    display: grid;
-    place-items: center;
-    height: 32px;
-    padding-inline: 0.4rem;
-    border-radius: 6px;
-    background: var(--brand);
-    color: #fff;
-    font-weight: 700;
-    font-size: 0.8rem;
-    letter-spacing: 0.02em;
+    width: 44px;
+    height: 30px;
   }
   .tech:hover,
   .tech:focus-visible {
@@ -165,7 +160,7 @@ if (!markup) color = badgeColor;
     transform: scale(1.06);
   }
   .tech:focus-visible {
-    outline: 2px solid #000;
+    outline: 2px solid var(--action, #000);
     outline-offset: 2px;
   }
   .tech__tip {
@@ -179,15 +174,13 @@ if (!markup) color = badgeColor;
     white-space: nowrap;
     padding: 0.3rem 0.6rem;
     border-radius: 6px;
-    opacity: 0;
     pointer-events: none;
-    transition:
-      opacity 0.15s ease,
-      transform 0.15s ease;
+    /* out of the layout until shown, so a tip at the screen's edge never widens the page */
+    display: none;
   }
   .tech:hover .tech__tip,
   .tech:focus-visible .tech__tip {
-    opacity: 1;
+    display: block;
     transform: translate(-50%, 0);
   }
   @media (prefers-reduced-motion: reduce) {

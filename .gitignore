@@ -19,3 +19,5 @@ npm-debug.log*
 
 # taste-skill check cache
 .taste-skill/
+dist-shot/
+shots/

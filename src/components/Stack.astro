@@ -1,0 +1,22 @@
+---
+// The tech stack as real full-colour icons, one row per group (integrations-grid).
+import TechIcon from './TechIcon.astro';
+import { techStack } from '../data/about';
+---
+
+<dl class="stack">
+  {
+    techStack.map(({ group, items }) => (
+      <div class="stack__group">
+        <dt class="t-label">{group}</dt>
+        <dd>
+          <ul class="stack__items" style={`--cols:${items.length <= 7 ? items.length : Math.ceil(items.length / 2)}`}>
+            {items.map((item) => (
+              <TechIcon name={item} />
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))
+  }
+</dl>

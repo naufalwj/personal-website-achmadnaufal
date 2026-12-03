@@ -1,0 +1,33 @@
+---
+// The statement hero for inner pages: one sentence, a lead, facts at the foot.
+interface Props {
+  title: string;
+  lead: string;
+  facts?: { label: string; value: string }[];
+}
+const { title, lead, facts = [] } = Astro.props;
+---
+
+<section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text hero__in">
+      <div>
+        <h1 id="hero-h">{title}</h1>
+        <p class="hero__lead">{lead}</p>
+        <slot />
+      </div>
+      {
+        facts.length > 0 && (
+          <dl class="hero__facts">
+            {facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </div>
+  </div>
+</section>

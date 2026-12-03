@@ -1,10 +1,12 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Cover from '../../components/Cover.astro';
-import ArrowLink from '../../components/ArrowLink.astro';
+import Pic from '../../components/Pic.astro';
+import { PROJECT_PHOTOS } from '../../data/photos';
 import { getProjects } from '../../utils/content';
+import { url } from '../../utils/url';
 
 export const getStaticPaths = (async () => {
   const projects = await getProjects();
@@ -17,80 +19,51 @@ interface Props {
 
 const { project } = Astro.props;
 const { title, summary, tags, cover, coverAlt, date, repo, demo, draft } = project.data;
+const photo = PROJECT_PHOTOS[project.id];
 const { Content } = await render(project);
 ---
 
 <BaseLayout title={title} description={summary} ogType="article">
-  <article class="container section entry">
-    <ArrowLink href="/projects/" back>All projects</ArrowLink>
-    <header class="entry__header">
-      <div class="entry__meta">
-        <span class="text-small"><strong>{date.getFullYear()}</strong></span>
-        {tags.map((tag) => <span class="tag">{tag}</span>)}
-        {draft && <span class="tag">Draft</span>}
-      </div>
-      <h1 class="h2">{title}</h1>
-      <p class="text-medium">{summary}</p>
+  <article class="wrap article">
+    <header class="article__head">
+      <a class="link" href={url('/projects/')}>All projects</a>
+      <p class="tile__meta">
+        <span>{date.getFullYear()}</span>
+        <span>{tags.join(' · ')}</span>
+        {draft && <span>Draft</span>}
+      </p>
+      <h1>{title}</h1>
+      <p class="t-lead">{summary}</p>
       {
         (repo || demo) && (
-          <div class="entry__links">
+          <div class="btn-row">
             {demo && (
-              <a class="entry__button" href={demo} rel="noopener" target="_blank">
-                Live demo<span class="visually-hidden"> (opens in a new tab)</span>
+              <a class="btn btn--primary" href={demo} rel="noopener">
+                Open the demo
               </a>
             )}
             {repo && (
-              <a class="entry__button entry__button--ghost" href={repo} rel="noopener" target="_blank">
-                Source code<span class="visually-hidden"> (opens in a new tab)</span>
+              <a class="btn btn--secondary" href={repo} rel="noopener">
+                Read the code
               </a>
             )}
           </div>
         )
       }
     </header>
-    {cover && <Cover image={cover} alt={coverAlt} label={title} ratio="16 / 9" sizes="(max-width: 1440px) 100vw, 1312px" widths={[800, 1312, 2000]} eager />}
+    {
+      (cover || photo) && (
+        <figure class="article__cover">
+          {cover ? (
+            <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1280]} sizes="(max-width: 1440px) 100vw, 1280px" loading="eager" />
+          ) : (
+            photo && <Pic photo={photo} sizes="(max-width: 1440px) 100vw, 1280px" eager />
+          )}
+        </figure>
+      )
+    }
     <div class="prose">
       <Content />
     </div>
   </article>
 </BaseLayout>
-
-<style>
-  .entry {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-  }
-
-  .entry__header {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    max-width: 48rem;
-  }
-
-  .entry__header h1 {
-    color: var(--color-heading);
-  }
-
-  .entry__meta,
-  .entry__links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-  }
-
-  .entry__button {
-    padding: 0.75rem 1.5rem;
-    border: 1px solid var(--color-border);
-    background: var(--color-text);
-    color: var(--color-bg);
-    text-decoration: none;
-  }
-
-  .entry__button--ghost {
-    background: transparent;
-    color: var(--color-text);
-  }
-</style>

@@ -1,5 +1,4 @@
 ---
-import { Font } from 'astro:assets';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../consts';
@@ -10,18 +9,29 @@ interface Props {
   title?: string;
   description?: string;
   ogType?: 'website' | 'article';
+  /** Load the photo-chapters scroll moment (home page only). */
+  moment?: boolean;
 }
 
-const { title, description = SITE.description, ogType = 'website' } = Astro.props;
+const { title, description = SITE.description, ogType = 'website', moment = false } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE.shortName}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const share = new URL(url('/share.jpg'), Astro.site);
+const kit = (path: string) => url(`/assets/${path}`);
 ---
 
 <!doctype html>
-<html lang="en">
+<!-- type: service (a data analyst people hire)
+     deal: hero split, nav-centre, close close-photo, footer footer-columns, rhythm dark-band,
+     buttons tonal, mark: the client's own WJ logo (dealt initial, replaced by the logo)
+     palette cobalt-on-sand: a warm paper ground with one navy ink reads like a printed report, the
+       trade's own material; type source-serif (Source Serif 4 / Libre Franklin)
+     moments: photo-chapters (home, #career)
+     dark mode: a second palette on html[data-theme="dark"], picked by the visitor (asked for in the brief) -->
+<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -30,16 +40,83 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={share} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#e6dbc7" />
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="service" />
     <meta name="generator" content={Astro.generator} />
-    <Font cssVariable="--font-roboto" preload />
+
+    <!-- The visitor's theme before the first paint: their saved choice, else the system's. -->
+    <script is:inline>
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem('theme'); } catch {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#0b1736' : '#e6dbc7');
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Libre+Franklin:wght@400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href={kit('system.css')} />
+    <link rel="stylesheet" href={kit('ui/cards.css')} />
+    <link rel="stylesheet" href={kit('motion/motion.css')} />
+    <link rel="stylesheet" href={kit('layout/layout.css')} />
+    <link rel="stylesheet" href={kit('icons/icon.css')} />
+    {moment && <link rel="stylesheet" href={kit('moments/photo-chapters/moment.css')} />}
+    <style is:inline>
+      :root {
+        --p-bg: #e6dbc7; --p-surface: #ddd0b9; --p-ink: #062b8a; --p-muted: #3253a4;
+        --p-accent: #062b8a; --p-accent-ink: #e6dbc7; --p-action: #062b8a; --p-action-ink: #e6dbc7;
+        --p-inv-bg: #062b8a; --p-inv-surface: #153a90; --p-inv-ink: #e6dbc7; --p-inv-muted: #aab0bc;
+        --p-inv-accent: #e6dbc7; --p-inv-accent-ink: #062b8a; --p-inv-action: #e6dbc7; --p-inv-action-ink: #062b8a;
+        --font-display: "Source Serif 4", Georgia, serif;
+        --font-text: "Libre Franklin", system-ui, sans-serif;
+        --display-weight: 400;
+        --display-tracking: -0.02em;
+        --display-tracking-xl: -0.026em;
+      }
+      /* Dark mode: the same two inks swapped, the navy deepened to a night ground. */
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --p-bg: #0b1736; --p-surface: #14244d; --p-ink: #ece3d1; --p-muted: #b9b3a6;
+        --p-accent: #ece3d1; --p-accent-ink: #0b1736; --p-action: #ece3d1; --p-action-ink: #0b1736;
+        --p-inv-bg: #e6dbc7; --p-inv-surface: #ddd0b9; --p-inv-ink: #062b8a; --p-inv-muted: #3253a4;
+        --p-inv-accent: #062b8a; --p-inv-accent-ink: #e6dbc7; --p-inv-action: #062b8a; --p-inv-action-ink: #e6dbc7;
+      }
+    </style>
+    <script is:inline>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+    {
+      moment && (
+        <Fragment>
+          <script is:inline>
+            document.documentElement.classList.add('mo-js');
+            setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
+          </script>
+          <link rel="modulepreload" href={kit('moments/moments.js')} />
+          <link rel="modulepreload" href={kit('moments/lib.js')} />
+          <link rel="modulepreload" href={kit('moments/photo-chapters/moment.js')} />
+        </Fragment>
+      )
+    }
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
     <Nav />
-    <main id="main">
+    <main id="top">
       <slot />
     </main>
     <Footer />
+    <script type="module" is:inline src={kit('system.js')}></script>
+    <script type="module" is:inline src={kit('motion/motion.js')}></script>
+    <script type="module" is:inline src={kit('layout/layout.js')}></script>
   </body>
 </html>

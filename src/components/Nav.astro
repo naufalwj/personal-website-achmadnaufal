@@ -1,162 +1,76 @@
 ---
+// nav-centre (taste-skill): the logo on the left line, the words on the page axis,
+// the theme switch and the main action on the right line. system.js runs the phone sheet.
 import Logo from './Logo.astro';
-import { NAV_LINKS } from '../consts';
+import { CONTACT, NAV_LINKS } from '../consts';
 import { url, isActive } from '../utils/url';
 
 const current = Astro.url.pathname;
 ---
 
-<header class="navbar">
-  <nav class="container navbar__inner" aria-label="Main">
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
     <Logo />
-    <button
-      class="navbar__toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="nav-links"
-      data-nav-toggle
-    >
-      <span class="visually-hidden">Menu</span>
-      <span class="navbar__bars" aria-hidden="true"></span>
-    </button>
-    <ul class="navbar__links" id="nav-links">
+    <nav class="nav__links" aria-label="Main">
       {
-        NAV_LINKS.map((link) => {
-          const active = isActive(current, link.href);
-          return (
-            <li>
-              <a href={url(link.href)} aria-current={active ? 'page' : undefined}>
-                {link.label}
-              </a>
-            </li>
-          );
-        })
+        NAV_LINKS.map((link) => (
+          <div class="nav__item">
+            <a
+              class="nav__link"
+              href={url(link.href)}
+              aria-current={link.href !== '/' && isActive(current, link.href) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </div>
+        ))
       }
-    </ul>
-  </nav>
+    </nav>
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+        <span class="visually-hidden">Dark mode</span>
+        <svg class="theme-toggle__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z" /></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" /><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" /></svg>
+      </button>
+      <a class="btn btn--primary" href={`mailto:${CONTACT.email}`}>Email me</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+    </button>
+  </div>
 </header>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
-  toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
+  // The dark mode switch: flips html[data-theme], remembers the choice, and
+  // follows the system setting for visitors who never chose.
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+  function apply(theme: 'light' | 'dark') {
+    root.dataset.theme = theme;
+    meta?.setAttribute('content', theme === 'dark' ? '#0b1736' : '#e6dbc7');
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(theme === 'dark')));
+  }
+
+  apply(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+    }),
+  );
+
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {}
+    if (!saved) apply(e.matches ? 'dark' : 'light');
   });
 </script>
-
-<style>
-  .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .navbar__inner {
-    min-height: var(--nav-height);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-  }
-
-  .navbar__links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .navbar__links a {
-    text-decoration: none;
-    font-size: var(--text-regular);
-    line-height: 1.5;
-    padding-block: 0.25rem;
-    border-bottom: 1px solid transparent;
-  }
-
-  .navbar__links a:hover,
-  .navbar__links a[aria-current='page'] {
-    border-bottom-color: currentColor;
-  }
-
-  .navbar__toggle {
-    display: none;
-  }
-
-  @media (max-width: 767px) {
-    .navbar__toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.75rem;
-      height: 2.75rem;
-      margin-right: -0.5rem;
-      background: none;
-      border: 0;
-      cursor: pointer;
-    }
-
-    .navbar__bars,
-    .navbar__bars::before,
-    .navbar__bars::after {
-      display: block;
-      width: 1.5rem;
-      height: 2px;
-      background: var(--color-text);
-      position: relative;
-      transition: transform 0.2s ease;
-    }
-
-    .navbar__bars::before,
-    .navbar__bars::after {
-      content: '';
-      position: absolute;
-      left: 0;
-    }
-
-    .navbar__bars::before {
-      top: -7px;
-    }
-
-    .navbar__bars::after {
-      top: 7px;
-    }
-
-    .navbar__toggle[aria-expanded='true'] .navbar__bars {
-      background: transparent;
-    }
-
-    .navbar__toggle[aria-expanded='true'] .navbar__bars::before {
-      transform: translateY(7px) rotate(45deg);
-    }
-
-    .navbar__toggle[aria-expanded='true'] .navbar__bars::after {
-      transform: translateY(-7px) rotate(-45deg);
-    }
-
-    .navbar__inner {
-      flex-wrap: wrap;
-      row-gap: 0;
-    }
-
-    .navbar__links {
-      display: none;
-      flex-basis: 100%;
-      flex-direction: column;
-      gap: 0;
-      padding-bottom: 1rem;
-    }
-
-    .navbar__toggle[aria-expanded='true'] + .navbar__links {
-      display: flex;
-    }
-
-    .navbar__links a {
-      display: block;
-      padding-block: 0.75rem;
-    }
-  }
-</style>

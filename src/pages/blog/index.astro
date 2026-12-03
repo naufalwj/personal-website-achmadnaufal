@@ -1,57 +1,47 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHeader from '../../components/PageHeader.astro';
+import PageHero from '../../components/PageHero.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import { getAllPosts } from '../../utils/content';
+import { MEDIUM } from '../../consts';
 
 const posts = await getAllPosts();
+const span = posts.length === 1 ? 'span-12' : posts.length === 2 || posts.length === 4 ? 'span-6' : 'span-4';
 ---
 
-<BaseLayout title="Blog" description="Notes on data, analytics, and business intelligence by Achmad Naufal.">
-  <PageHeader
-    tagline="Blog"
-    title="Notes on data, analytics & BI"
-    description="Write-ups on dashboards, ETL pipelines, and turning data into decisions."
-  />
-  <section class="container section grid-section" aria-label="All posts">
-    {
-      posts.length > 0 ? (
-        <div class="grid">
-          {posts.map((post) => (
-            <BlogCard post={post} />
-          ))}
-        </div>
-      ) : (
-        <p class="empty">The first posts are on their way. Check back soon.</p>
-      )
-    }
+<BaseLayout title="Blog" description="Notes on data, analytics and business intelligence by Achmad Naufal, from Medium.">
+  <PageHero
+    title="Lorem ipsum dolor sit amet, consectetur adipiscing"
+    lead="Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam."
+    facts={[
+      { label: 'Posts', value: String(posts.length) },
+      { label: 'Published on', value: 'Medium' },
+      { label: 'Lorem', value: 'SQL, BI, Python' },
+    ]}
+  >
+    <div class="btn-row">
+      <a class="btn btn--primary" href={MEDIUM.href} rel="noopener">Follow on Medium</a>
+      <a class="btn btn--secondary" href="#posts">Read the posts</a>
+    </div>
+  </PageHero>
+
+  <section class="section" id="posts" aria-labelledby="posts-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="posts-h">Excepteur sint occaecat</h2>
+        <p>Cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</p>
+      </div>
+      {
+        posts.length > 0 ? (
+          <div class="grid">
+            {posts.map((post) => (
+              <BlogCard post={post} class={span} split={posts.length === 1} />
+            ))}
+          </div>
+        ) : (
+          <p>Lorem ipsum dolor sit amet.</p>
+        )
+      }
+    </div>
   </section>
 </BaseLayout>
-
-<style>
-  .grid-section {
-    padding-top: 0;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4rem 2rem;
-  }
-
-  .empty {
-    color: var(--color-muted);
-  }
-
-  @media (max-width: 991px) {
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

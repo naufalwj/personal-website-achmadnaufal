@@ -1,77 +1,42 @@
 ---
-import Cover from './Cover.astro';
-import ArrowLink from './ArrowLink.astro';
+// One post as an open tile: a Medium story (links to Medium) or a local post.
+import { Image } from 'astro:assets';
 import type { PostCard } from '../utils/content';
+import { formatDate } from '../utils/content';
 import { url } from '../utils/url';
 
 interface Props {
   post: PostCard;
+  class?: string;
+  /** The only post in its row: text beside the picture. */
+  split?: boolean;
 }
 
-const { post } = Astro.props;
-const href = url(post.href);
+const { post, class: cls = 'span-4', split = false } = Astro.props;
 const ext = post.external ? { target: '_blank', rel: 'noopener' } : {};
 ---
 
-<article class="blog-card">
-  <a href={href} {...ext} tabindex="-1" aria-hidden="true" class="blog-card__media">
-    <Cover image={post.cover} src={post.coverUrl} alt={post.coverAlt} label={post.title} ratio="405 / 300" />
-  </a>
-  <div class="blog-card__body">
-    <div class="blog-card__info">
-      <span class="tag">{post.category}</span>
-      <span class="text-small blog-card__meta">{post.minutes} min read</span>
-      {post.draft && <span class="tag">Draft</span>}
-    </div>
-    <h3 class="h5">
-      <a href={href} {...ext}>
-        {post.title}
-        {post.external && <span class="visually-hidden"> (on Medium, opens in a new tab)</span>}
-      </a>
-    </h3>
-    <p>{post.summary}</p>
+<a class:list={['tile', cls, { 'tile--split': split }]} href={url(post.href)} {...ext}>
+  <div class="tile__media">
+    {
+      post.cover ? (
+        <Image src={post.cover} alt={post.coverAlt ?? ''} widths={[500, 960]} sizes="(max-width: 639px) 100vw, 628px" />
+      ) : post.coverUrl ? (
+        <img src={post.coverUrl} alt={post.coverAlt ?? ''} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+      ) : null
+    }
   </div>
-  <ArrowLink href={post.href} context={post.title} external={post.external}>
-    {post.external ? 'Read on Medium' : 'Read more'}
-  </ArrowLink>
-</article>
-
-<style>
-  .blog-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    align-items: flex-start;
-  }
-
-  .blog-card__media {
-    display: block;
-    width: 100%;
-  }
-
-  .blog-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .blog-card__info {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .blog-card__meta {
-    font-weight: 600;
-  }
-
-  h3 a {
-    text-decoration: none;
-  }
-
-  h3 a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-</style>
+  <p class="tile__meta">
+    <span>{post.category}</span>
+    <span>{formatDate(post.date)}</span>
+    <span>{post.minutes} min read</span>
+    {post.draft && <span>Draft</span>}
+  </p>
+  <div class="tile__head">
+    <h3>
+      {post.title}
+      {post.external && <span class="visually-hidden"> (on Medium, opens in a new tab)</span>}
+    </h3>
+  </div>
+  <p>{post.summary}</p>
+</a>

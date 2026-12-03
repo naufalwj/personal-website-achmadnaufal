@@ -1,71 +1,35 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Cover from './Cover.astro';
-import ArrowLink from './ArrowLink.astro';
+import { Image } from 'astro:assets';
+import Pic from './Pic.astro';
+import { PROJECT_PHOTOS } from '../data/photos';
 import { url } from '../utils/url';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  class?: string;
 }
 
-const { project } = Astro.props;
-const href = `/projects/${project.id}/`;
+const { project, class: cls = 'span-4' } = Astro.props;
 const { title, summary, tags, cover, coverAlt, date, draft } = project.data;
+const photo = PROJECT_PHOTOS[project.id];
 ---
 
-<article class="project-card">
-  <a href={url(href)} tabindex="-1" aria-hidden="true" class="project-card__media">
-    <Cover image={cover} alt={coverAlt} label={title} ratio="4 / 3" sizes="(max-width: 767px) 100vw, 50vw" />
-  </a>
-  <div class="project-card__body">
-    <div class="project-card__info">
-      <span class="text-small project-card__year">{date.getFullYear()}</span>
-      {tags.slice(0, 3).map((tag) => <span class="tag">{tag}</span>)}
-      {draft && <span class="tag">Draft</span>}
-    </div>
-    <h3 class="h5"><a href={url(href)}>{title}</a></h3>
-    <p>{summary}</p>
+<a class:list={['tile', cls]} href={url(`/projects/${project.id}/`)}>
+  <div class="tile__media">
+    {
+      cover ? (
+        <Image src={cover} alt={coverAlt ?? ''} widths={[500, 960]} sizes="(max-width: 639px) 100vw, 410px" />
+      ) : photo ? (
+        <Pic photo={photo} sizes="(max-width: 639px) 200vw, (max-width: 1023px) 100vw, 410px" />
+      ) : null
+    }
   </div>
-  <ArrowLink href={href} context={title}>View project</ArrowLink>
-</article>
-
-<style>
-  .project-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    align-items: flex-start;
-  }
-
-  .project-card__media {
-    display: block;
-    width: 100%;
-  }
-
-  .project-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .project-card__info {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .project-card__year {
-    font-weight: 600;
-  }
-
-  h3 a {
-    text-decoration: none;
-  }
-
-  h3 a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-</style>
+  <div class="tile__head"><h3>{title}</h3></div>
+  <p class="tile__meta">
+    <span>{date.getFullYear()}</span>
+    <span>{tags.slice(0, 2).join(' · ')}</span>
+    {draft && <span>Draft</span>}
+  </p>
+  <p>{summary}</p>
+</a>

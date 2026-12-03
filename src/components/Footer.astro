@@ -1,106 +1,82 @@
 ---
-import { Image } from 'astro:assets';
+// footer.closing (taste-skill): row 1 the dealt close (close-photo), row 2 the
+// directory (footer-columns) and the legal row with the one photo-credits line.
 import Logo from './Logo.astro';
-import { CONTACT, NAV_LINKS, SITE } from '../consts';
+import Credits from './Credits.astro';
+import { CONTACT, MEDIUM, SITE } from '../consts';
 import { url } from '../utils/url';
-import emailIcon from '../assets/icons/email.png';
-import linkedinIcon from '../assets/icons/linkedin.png';
 
 const year = new Date().getFullYear();
-const links = NAV_LINKS.filter((link) => link.href !== '/');
+const img = (f: string) => url(`/assets/img/${f}`);
 ---
 
-<footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__top">
-      <Logo />
-      <ul class="footer__links" aria-label="Footer">
-        {
-          links.map((link) => (
-            <li>
-              <a href={url(link.href)}>{link.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-      <ul class="footer__contact" aria-label="Contact">
-        <li>
-          <a href={`mailto:${CONTACT.email}`}>
-            <Image src={emailIcon} alt="" width={20} height={20} densities={[1, 2]} />
-            <span>{CONTACT.email}</span>
-          </a>
-        </li>
-        <li>
-          <a href={CONTACT.linkedin.href} rel="noopener" target="_blank">
-            <Image src={linkedinIcon} alt="" width={20} height={20} densities={[1, 2]} />
-            <span>LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></span>
-          </a>
-        </li>
-      </ul>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Lorem ipsum dolor sit amet</h2>
+          <p class="t-lead">Consectetur adipiscing elit, sed do eiusmod tempor.</p>
+        </div>
+        <a class="btn btn--primary" href={`mailto:${CONTACT.email}`}
+          >Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"
+            ><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg
+          ></a
+        >
+      </div>
+      <div class="close__media">
+        <img
+          src={img('photo-f196893577.jpg')}
+          srcset={`${img('photo-f196893577-500.jpg')} 500w, ${img('photo-f196893577-960.jpg')} 960w, ${img('photo-f196893577.jpg')} 1280w`}
+          sizes="(max-width: 639px) 190vw, 1280px"
+          width="1280"
+          height="853"
+          alt="A finger pressing a key on a laptop keyboard on a wooden desk"
+          loading="lazy"
+          decoding="async"
+          data-source="stand-in"
+          data-subject="laptop keyboard"
+        />
+      </div>
     </div>
-    <p class="footer__credits">© {year} {SITE.name}. All rights reserved.</p>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <Logo />
+          <p class="footer__lede">Lorem ipsum dolor sit amet.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Pages</h3>
+          <ul>
+            <li><a href={url('/')}>Home</a></li>
+            <li><a href={url('/about/')}>About</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Work</h3>
+          <ul>
+            <li><a href={url('/projects/')}>Projects</a></li>
+            <li><a href={url('/blog/')}>Blog</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Elsewhere</h3>
+          <ul>
+            <li><a href={CONTACT.linkedin.href} rel="noopener">LinkedIn</a></li>
+            <li><a href={MEDIUM.href} rel="noopener">Medium</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Contact</h3>
+          <ul>
+            <li><a href={`mailto:${CONTACT.email}`}>Email</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {year} {SITE.name}</span>
+        <Credits />
+      </div>
+    </div>
   </div>
 </footer>
-
-<style>
-  .footer {
-    border-top: 1px solid var(--color-border);
-    padding-block: 3rem 2rem;
-  }
-
-  .footer__inner {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-
-  .footer__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .footer__links,
-  .footer__contact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem 2rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .footer__links a {
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .footer__contact a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: var(--text-small);
-    text-decoration: none;
-  }
-
-  .footer a:hover span,
-  .footer__links a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .footer__credits {
-    font-size: var(--text-small);
-    padding-top: 2rem;
-    border-top: 1px solid var(--color-neutral-light);
-  }
-
-  @media (max-width: 767px) {
-    .footer__top {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-</style>

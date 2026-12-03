@@ -1,10 +1,11 @@
 ---
+// Local Markdown posts (Medium stories link straight to Medium instead).
 import type { GetStaticPaths } from 'astro';
 import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Cover from '../../components/Cover.astro';
-import ArrowLink from '../../components/ArrowLink.astro';
 import { formatDate, getPosts, readingTime } from '../../utils/content';
+import { url } from '../../utils/url';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -21,54 +22,28 @@ const { Content } = await render(post);
 ---
 
 <BaseLayout title={title} description={description} ogType="article">
-  <article class="container section entry">
-    <ArrowLink href="/blog/" back>All posts</ArrowLink>
-    <header class="entry__header">
-      <div class="entry__meta">
-        <span class="tag">{category}</span>
-        {draft && <span class="tag">Draft</span>}
-        <span class="text-small">
-          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-          {updatedDate && (
-            <>
-              {' '}· Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
-            </>
-          )}
-          {' '}· {readingTime(post.body)} min read
-        </span>
-      </div>
-      <h1 class="h2">{title}</h1>
-      <p class="text-medium">{description}</p>
+  <article class="wrap article">
+    <header class="article__head">
+      <a class="link" href={url('/blog/')}>All posts</a>
+      <p class="tile__meta">
+        <span>{category}</span>
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <span>Updated {formatDate(updatedDate)}</span>}
+        <span>{readingTime(post.body)} min read</span>
+        {draft && <span>Draft</span>}
+      </p>
+      <h1>{title}</h1>
+      <p class="t-lead">{description}</p>
     </header>
-    {cover && <Cover image={cover} alt={coverAlt} label={title} ratio="16 / 9" sizes="(max-width: 1440px) 100vw, 1312px" widths={[800, 1312, 2000]} eager />}
+    {
+      cover && (
+        <figure class="article__cover">
+          <Image src={cover} alt={coverAlt ?? ''} widths={[800, 1280]} sizes="(max-width: 1440px) 100vw, 1280px" loading="eager" />
+        </figure>
+      )
+    }
     <div class="prose">
       <Content />
     </div>
   </article>
 </BaseLayout>
-
-<style>
-  .entry {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-  }
-
-  .entry__header {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    max-width: 48rem;
-  }
-
-  .entry__header h1 {
-    color: var(--color-heading);
-  }
-
-  .entry__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-  }
-</style>
