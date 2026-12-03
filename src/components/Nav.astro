@@ -50,7 +50,7 @@ const current = Astro.url.pathname;
 
   function apply(theme: 'light' | 'dark') {
     root.dataset.theme = theme;
-    meta?.setAttribute('content', theme === 'dark' ? '#0b1736' : '#e6dbc7');
+    meta?.setAttribute('content', theme === 'dark' ? '#051220' : '#f9ecd5');
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(theme === 'dark')));
   }
 
