@@ -1,16 +1,23 @@
 ---
 title: Checkers Game with Alpha-Beta Pruning
-summary: An AI checkers opponent built on the alpha-beta pruning algorithm. My undergraduate thesis, published in the INTENSIF journal (August 2021).
+summary: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.
 date: 2021-08-01
 tags: [Artificial Intelligence, Algorithms, Mathematics]
 featured: true
 ---
 
-My undergraduate final project in Mathematics at Universitas Negeri Malang
-focused on artificial intelligence: designing a checkers game whose computer
-opponent uses the **alpha-beta pruning** algorithm.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 
-The paper, *Design of Checkers Game Using Alpha-Beta Pruning Algorithm*, was
-published by the **INTENSIF** journal in August 2021.
+## Lorem ipsum dolor
 
-<!-- Add a link to the paper and a short explanation of the search depth / evaluation function. -->
+- Duis aute irure dolor in reprehenderit in voluptate velit esse
+- Cillum dolore eu fugiat nulla pariatur, excepteur sint occaecat
+- Cupidatat non proident, sunt in culpa qui officia deserunt
+
+## Sit amet consectetur
+
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus
+error sit voluptatem accusantium doloremque laudantium.

@@ -1,13 +1,23 @@
 ---
 title: Weapon Image Detection with ResNet50
-summary: A computer-vision model that detects weapons in images using a pretrained ResNet50, built as my Hacktiv8 Data Science bootcamp final project.
+summary: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.
 date: 2021-06-01
 tags: [Python, Deep Learning, Computer Vision]
 featured: true
 ---
 
-Final project for the 12-week Hacktiv8 Data Science bootcamp: a weapon image
-detection model that applies transfer learning with a **pretrained ResNet50**.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 
-<!-- Add the dataset, training approach, evaluation results, and a repo/demo link
-     (set `repo:` or `demo:` in the frontmatter to show buttons). -->
+## Lorem ipsum dolor
+
+- Duis aute irure dolor in reprehenderit in voluptate velit esse
+- Cillum dolore eu fugiat nulla pariatur, excepteur sint occaecat
+- Cupidatat non proident, sunt in culpa qui officia deserunt
+
+## Sit amet consectetur
+
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus
+error sit voluptatem accusantium doloremque laudantium.

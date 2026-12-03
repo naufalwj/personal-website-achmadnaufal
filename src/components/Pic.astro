@@ -1,0 +1,42 @@
+---
+// A stand-in photograph from public/assets/img with the sizes photos.mjs wrote
+// (-500, -960 and the full file when present).
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Photo } from '../data/photos';
+import { url } from '../utils/url';
+
+interface Props {
+  photo: Photo;
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+  subject?: string;
+}
+
+const { photo, sizes = '(max-width: 639px) 100vw, 50vw', class: cls, eager = false, subject } = Astro.props;
+// Resolved from the project root: import.meta.url points into the build output.
+const dir = join(process.cwd(), 'public/assets/img');
+const variants: [string, number][] = [
+  [`${photo.file}-500.jpg`, 500],
+  [`${photo.file}-960.jpg`, 960],
+  [`${photo.file}.jpg`, photo.width],
+];
+const have = variants.filter(([f]) => existsSync(join(dir, f)));
+const srcset = have.map(([f, w]) => `${url(`/assets/img/${f}`)} ${w}w`).join(', ');
+const src = url(`/assets/img/${have.at(-1)?.[0] ?? `${photo.file}.jpg`}`);
+---
+
+<img
+  class={cls}
+  src={src}
+  srcset={srcset}
+  sizes={sizes}
+  width={photo.width}
+  height={photo.height}
+  alt={photo.alt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  data-source="stand-in"
+  data-subject={subject ?? photo.alt}
+/>

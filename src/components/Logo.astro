@@ -1,22 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/wj-logo.png';
+// The client's own WJ logo, drawn as a mask so it takes the text colour in
+// light and dark mode, beside the name in the display face.
+import { SITE } from '../consts';
 import { url } from '../utils/url';
-
-interface Props {
-  size?: number;
-}
-
-const { size = 45 } = Astro.props;
 ---
 
-<a class="logo" href={url('/')} aria-label="Achmad Naufal Wijaya J, home">
-  <Image src={logo} alt="" width={size} height={size} densities={[1, 2]} loading="eager" />
+<a class="nav__logo" href={url('/')}>
+  <span class="logo-mark" aria-hidden="true" style={`--logo:url('${url('/assets/brand/wj-logo.png')}')`}></span>
+  {SITE.shortName}
 </a>
-
-<style>
-  .logo {
-    display: inline-flex;
-    flex-shrink: 0;
-  }
-</style>

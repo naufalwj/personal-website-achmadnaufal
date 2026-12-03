@@ -5,7 +5,8 @@ import ruangguru from '../assets/logos/ruangguru.png';
 import hacktiv8 from '../assets/logos/hacktiv8.png';
 import um from '../assets/logos/um.png';
 
-// Content from the Figma "Homepage" page: About - Skill / Experience / Education.
+// About-page data. Descriptions are lorem ipsum placeholders for now; names,
+// roles, dates and tools are real.
 
 export const techStack: { group: string; items: string[] }[] = [
   { group: 'Languages', items: ['Python', 'R'] },
@@ -63,9 +64,9 @@ export const experience: Experience[] = [
     logo: novelship,
     logoAlt: 'Novelship logo',
     points: [
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.',
     ],
   },
   {
@@ -75,9 +76,9 @@ export const experience: Experience[] = [
     logo: asetku,
     logoAlt: 'AsetKu logo',
     points: [
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
+      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.',
+      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.',
     ],
   },
   {
@@ -87,7 +88,7 @@ export const experience: Experience[] = [
     logo: ruangguru,
     logoAlt: 'Ruangguru logo',
     points: [
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.',
     ],
   },
 ];
@@ -110,9 +111,8 @@ export const education: Education[] = [
     logo: hacktiv8,
     logoAlt: 'Hacktiv8 logo',
     description:
-      'Intensive Data Science Bootcamp for 12 weeks. Learned how to build end-to-end data science projects such as Machine Learning (Classification, Regression, Clustering, etc.) and Deep Learning (Computer Vision, NLP, etc.) from scratch.',
-    finalProject:
-      'Weapon Image Detection with ResNet50 Pretrained Model Implementation (Computer Vision Project)',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.',
+    finalProject: 'Quis nostrud exercitation ullamco laboris nisi ut aliquip',
   },
   {
     school: 'Universitas Negeri Malang',
@@ -121,7 +121,7 @@ export const education: Education[] = [
     logo: um,
     logoAlt: 'Universitas Negeri Malang logo',
     description:
-      'Studied advanced mathematics, analysis, statistics and computing. Chose the field of computing science for the final project, which focuses on artificial intelligence: building a checkers game based on the alpha-beta pruning algorithm, published in the INTENSIF journal in August 2021.',
-    finalProject: 'Design of Checkers Game Using Alpha-Beta Pruning Algorithm',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.',
+    finalProject: 'Quis nostrud exercitation ullamco laboris nisi ut aliquip',
   },
 ];

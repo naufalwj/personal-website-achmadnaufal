@@ -1,6 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { mediumLoader } from './loaders/medium';
+import { MEDIUM } from './consts';
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -36,4 +38,18 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { projects, blog };
+/** Stories from Medium, fetched from the RSS feed at build time. */
+const medium = defineCollection({
+  loader: mediumLoader(MEDIUM.username),
+  schema: z.object({
+    title: z.string(),
+    url: z.url(),
+    pubDate: z.coerce.date(),
+    summary: z.string(),
+    cover: z.url().optional(),
+    tags: z.array(z.string()).default([]),
+    minutes: z.number(),
+  }),
+});
+
+export const collections = { projects, blog, medium };

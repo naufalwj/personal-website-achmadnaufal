@@ -1,7 +1,11 @@
 ---
-// Brand icon for a tool, from Simple Icons (inlined at build time, no runtime requests).
-// Tools Simple Icons doesn't cover get a text badge in the brand colour.
-import * as icons from 'simple-icons';
+// Full-colour brand icon for a tool, inlined at build time (no runtime requests).
+// Sources, first match wins:
+//   1. svgl.app logos (via the 21st.dev library), saved in src/assets/tech/
+//   2. Iconify "logos" (CC0) / "vscode-icons" (MIT) full-colour sets
+//   3. Simple Icons, filled with the brand colour
+//   4. A text badge in the brand colour
+import * as simpleIcons from 'simple-icons';
 import logos from '@iconify-json/logos/icons.json';
 import vscode from '@iconify-json/vscode-icons/icons.json';
 
@@ -10,68 +14,101 @@ interface Props {
 }
 const { name } = Astro.props;
 
-// Display name → Simple Icons slug.
-const SLUGS: Record<string, string> = {
+// 1. svgl.app files: display name → file in src/assets/tech/
+const SVGL: Record<string, string> = {
   Python: 'python',
-  R: 'r',
   PostgreSQL: 'postgresql',
   MySQL: 'mysql',
-  'Google BigQuery': 'googlebigquery',
-  GCP: 'googlecloud',
-  'Google Search Console': 'googlesearchconsole',
+  'Microsoft Azure': 'azure',
+  GCP: 'google-cloud',
   'Google Firebase': 'firebase',
-  'Google Ads': 'googleads',
   'Meta Ads': 'meta',
-  Zendesk: 'zendesk',
-  Mixpanel: 'mixpanel',
-  Algolia: 'algolia',
-  'Google Analytics': 'googleanalytics',
-  'Google Looker Studio': 'looker',
-  Metabase: 'metabase',
-  Spreadsheets: 'googlesheets',
-  PySpark: 'apachespark',
+  'Google Analytics': 'google-analytics',
+  Spreadsheets: 'google-sheets',
+  Excel: 'microsoft-excel',
   GitHub: 'github',
-  Confluence: 'confluence',
-  Jira: 'jira',
-  Airtable: 'airtable',
+  Heroku: 'heroku',
 };
 
-// Full-colour logos from Iconify sets (logos: CC0, vscode-icons: MIT).
-const COLOR: Record<string, [any, string]> = {
-  'Microsoft Azure': [logos, 'azure-icon'],
+// 2. Iconify full-colour logos.
+const ICONIFY: Record<string, [any, string]> = {
+  R: [logos, 'r-lang'],
   'Amazon S3': [logos, 'aws-s3'],
+  'Google Search Console': [logos, 'google-search-console'],
+  'Google Ads': [logos, 'google-ads'],
+  Zendesk: [logos, 'zendesk-icon'],
   Tableau: [logos, 'tableau-icon'],
   'Power BI': [logos, 'microsoft-power-bi'],
-  Heroku: [logos, 'heroku-icon'],
-  Excel: [vscode, 'file-type-excel'],
+  'Google Looker Studio': [logos, 'looker-icon'],
+  Metabase: [logos, 'metabase'],
+  Confluence: [logos, 'confluence'],
+  Jira: [logos, 'jira'],
+  Airtable: [logos, 'airtable'],
 };
 
-// Text badge for anything with no logo yet.
+// 3. Simple Icons slugs (single colour).
+const SIMPLE: Record<string, string> = {
+  'Google BigQuery': 'googlebigquery',
+  Mixpanel: 'mixpanel',
+  Algolia: 'algolia',
+  PySpark: 'apachespark',
+};
+
+// 4. Text badges for tools with no published logo anywhere.
 const BADGES: Record<string, [string, string]> = {
   'Google Merchant Center': ['GMC', '#4285F4'],
 };
 
-const slug = SLUGS[name];
-const icon = slug
-  ? Object.values(icons).find((i: any) => i?.slug === slug) as { path: string; hex: string } | undefined
-  : undefined;
-const [set, key] = COLOR[name] ?? [];
-const full = set?.icons[key];
-const box = full ? `0 0 ${full.width ?? set.width ?? 16} ${full.height ?? set.height ?? 16}` : '';
-const [abbr, badgeColor] = BADGES[name] ?? [name.slice(0, 2), '#555555'];
-const color = icon ? `#${icon.hex}` : badgeColor;
+const files = import.meta.glob<string>('../assets/tech/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+// Give every id inside an inlined SVG a per-icon prefix, so gradients and
+// clip paths from different logos on the same page never collide.
+const prefix = 't-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-';
+function scopeIds(svg: string): string {
+  return svg
+    .replace(/\bid="([^"]+)"/g, `id="${prefix}$1"`)
+    .replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`)
+    .replace(/(xlink:)?href="#([^"]+)"/g, (_m, x = '', id) => `${x}href="#${prefix}${id}"`);
+}
+
+let markup = '';
+let color = '#555555';
+
+const file = SVGL[name] && files[`../assets/tech/${SVGL[name]}.svg`];
+if (file) {
+  markup = scopeIds(file).replace('<svg', '<svg aria-hidden="true" focusable="false"');
+} else if (ICONIFY[name]) {
+  const [set, key] = ICONIFY[name];
+  const icon = set.icons[key];
+  const box = `0 0 ${icon.width ?? set.width ?? 16} ${icon.height ?? set.height ?? 16}`;
+  markup = `<svg viewBox="${box}" aria-hidden="true" focusable="false">${scopeIds(icon.body)}</svg>`;
+} else if (SIMPLE[name]) {
+  const icon = Object.values(simpleIcons).find((i: any) => i?.slug === SIMPLE[name]) as
+    | { path: string; hex: string }
+    | undefined;
+  if (icon) {
+    color = `#${icon.hex}`;
+    markup = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="${color}"><path d="${icon.path}"/></svg>`;
+  }
+}
+
+const [abbr, badgeColor] = BADGES[name] ?? [name.slice(0, 2), color];
+if (!markup) color = badgeColor;
 ---
 
-<li class="tech" tabindex="0" style={`--brand:${color}`} aria-label={name}>
+<li class="tech" tabindex="0" aria-label={name} style={`--brand:${color}`}>
   {
-    full ? (
-      <svg viewBox={box} aria-hidden="true" set:html={full.body} />
-    ) : icon ? (
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill={color}>
-        <path d={icon.path} />
-      </svg>
+    markup ? (
+      <span class="tech__icon" set:html={markup} />
     ) : (
-      <span class="tech__badge" aria-hidden="true">{abbr}</span>
+      <svg class="tech__badge" viewBox="0 0 48 32" aria-hidden="true">
+        <rect width="48" height="32" rx="6" fill={color} />
+        <text x="24" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="system-ui, sans-serif">{abbr}</text>
+      </svg>
     )
   }
   <span class="tech__tip" role="tooltip">{name}</span>
@@ -82,45 +119,49 @@ const color = icon ? `#${icon.hex}` : badgeColor;
     position: relative;
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
-    border: 1px solid #e2e2e2;
+    width: 64px;
+    height: 64px;
+    border: 1px solid #e6e6e6;
+    border-radius: var(--r-md, 12px);
     background: #fff;
     color: #222;
     cursor: default;
-    transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
     outline: none;
   }
-  .tech svg,
-  .tech__badge {
-    width: 28px;
-    height: 28px;
-    filter: grayscale(1);
-    opacity: 0.75;
-    transition: filter 0.15s ease, opacity 0.15s ease;
-  }
-  .tech:hover svg,
-  .tech:focus-visible svg,
-  .tech:hover .tech__badge,
-  .tech:focus-visible .tech__badge {
-    filter: none;
-    opacity: 1;
-  }
-  .tech__badge {
+  .tech__icon {
     display: grid;
     place-items: center;
-    width: auto;
-    color: var(--brand);
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: -0.02em;
+    width: 32px;
+    height: 32px;
+    transition: transform 0.18s ease;
+  }
+  .tech__icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .tech__badge {
+    width: 44px;
+    height: 30px;
   }
   .tech:hover,
   .tech:focus-visible {
-    border-color: var(--brand);
-    transform: translateY(-4px) scale(1.08);
-    box-shadow: 0 6px 16px rgb(0 0 0 / 0.12);
+    border-color: color-mix(in srgb, var(--brand) 45%, #e6e6e6);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.1);
     z-index: 2;
+  }
+  .tech:hover .tech__icon,
+  .tech:focus-visible .tech__icon {
+    transform: scale(1.06);
+  }
+  .tech:focus-visible {
+    outline: 2px solid var(--action, #000);
+    outline-offset: 2px;
   }
   .tech__tip {
     position: absolute;
@@ -132,22 +173,26 @@ const color = icon ? `#${icon.hex}` : badgeColor;
     font-size: 0.8rem;
     white-space: nowrap;
     padding: 0.3rem 0.6rem;
-    opacity: 0;
+    border-radius: 6px;
     pointer-events: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    /* out of the layout until shown, so a tip at the screen's edge never widens the page */
+    display: none;
   }
   .tech:hover .tech__tip,
   .tech:focus-visible .tech__tip {
-    opacity: 1;
+    display: block;
     transform: translate(-50%, 0);
   }
   @media (prefers-reduced-motion: reduce) {
     .tech,
+    .tech__icon,
     .tech__tip {
       transition: none;
     }
     .tech:hover,
-    .tech:focus-visible {
+    .tech:focus-visible,
+    .tech:hover .tech__icon,
+    .tech:focus-visible .tech__icon {
       transform: none;
     }
   }

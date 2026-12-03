@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { usedCredits } from '../data/credits';
+
+const photos = usedCredits();
+---
+
+<BaseLayout title="Photo credits" description="Sources and licences of the photographs on this site.">
+  <article class="wrap article">
+    <header class="article__head">
+      <h1>Photo credits</h1>
+      <p class="t-lead">The photographs on this site come from Wikimedia Commons, used under these licences.</p>
+    </header>
+    <ul class="rows">
+      {
+        photos.map((p) => (
+          <li>
+            <span class="rows__name">
+              <a class="link" href={p.page} rel="noopener">
+                {p.alt}
+              </a>
+            </span>
+            <p>{p.by}</p>
+            <span class="rows__value">
+              <a href={p.licenceUrl} rel="noopener">
+                {p.licence}
+              </a>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</BaseLayout>
