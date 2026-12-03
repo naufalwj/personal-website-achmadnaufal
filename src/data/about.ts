@@ -8,7 +8,7 @@ import um from '../assets/logos/um.png';
 // Content from the Figma "Homepage" page: About - Skill / Experience / Education.
 
 export const techStack: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['Python', 'SQL', 'R'] },
+  { group: 'Languages', items: ['Python', 'R'] },
   {
     group: 'Databases & Cloud',
     items: ['PostgreSQL', 'MySQL', 'Microsoft Azure', 'Amazon S3'],

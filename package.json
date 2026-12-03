@@ -17,6 +17,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@iconify-json/logos": "^1.2.21",
+    "@iconify-json/vscode-icons": "^1.2.103",
     "simple-icons": "^16.39.0",
     "typescript": "^6.0.3"
   }

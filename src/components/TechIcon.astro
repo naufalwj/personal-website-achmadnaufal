@@ -2,6 +2,8 @@
 // Brand icon for a tool, from Simple Icons (inlined at build time, no runtime requests).
 // Tools Simple Icons doesn't cover get a text badge in the brand colour.
 import * as icons from 'simple-icons';
+import logos from '@iconify-json/logos/icons.json';
+import vscode from '@iconify-json/vscode-icons/icons.json';
 
 interface Props {
   name: string;
@@ -34,30 +36,38 @@ const SLUGS: Record<string, string> = {
   Airtable: 'airtable',
 };
 
-// Fallback badges: short label + brand colour.
+// Full-colour logos from Iconify sets (logos: CC0, vscode-icons: MIT).
+const COLOR: Record<string, [any, string]> = {
+  'Microsoft Azure': [logos, 'azure-icon'],
+  'Amazon S3': [logos, 'aws-s3'],
+  Tableau: [logos, 'tableau-icon'],
+  'Power BI': [logos, 'microsoft-power-bi'],
+  Heroku: [logos, 'heroku-icon'],
+  Excel: [vscode, 'file-type-excel'],
+};
+
+// Text badge for anything with no logo yet.
 const BADGES: Record<string, [string, string]> = {
-  SQL: ['SQL', '#336791'],
-  'Microsoft Azure': ['Az', '#0078D4'],
-  'Amazon S3': ['S3', '#569A31'],
   'Google Merchant Center': ['GMC', '#4285F4'],
-  Tableau: ['Tb', '#E97627'],
-  'Power BI': ['BI', '#F2C811'],
-  Excel: ['X', '#217346'],
-  Heroku: ['H', '#430098'],
 };
 
 const slug = SLUGS[name];
 const icon = slug
   ? Object.values(icons).find((i: any) => i?.slug === slug) as { path: string; hex: string } | undefined
   : undefined;
+const [set, key] = COLOR[name] ?? [];
+const full = set?.icons[key];
+const box = full ? `0 0 ${full.width ?? set.width ?? 16} ${full.height ?? set.height ?? 16}` : '';
 const [abbr, badgeColor] = BADGES[name] ?? [name.slice(0, 2), '#555555'];
 const color = icon ? `#${icon.hex}` : badgeColor;
 ---
 
 <li class="tech" tabindex="0" style={`--brand:${color}`} aria-label={name}>
   {
-    icon ? (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
+    full ? (
+      <svg viewBox={box} aria-hidden="true" set:html={full.body} />
+    ) : icon ? (
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill={color}>
         <path d={icon.path} />
       </svg>
     ) : (
@@ -81,19 +91,32 @@ const color = icon ? `#${icon.hex}` : badgeColor;
     transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     outline: none;
   }
-  .tech svg {
+  .tech svg,
+  .tech__badge {
     width: 28px;
     height: 28px;
-    fill: currentColor;
+    filter: grayscale(1);
+    opacity: 0.75;
+    transition: filter 0.15s ease, opacity 0.15s ease;
+  }
+  .tech:hover svg,
+  .tech:focus-visible svg,
+  .tech:hover .tech__badge,
+  .tech:focus-visible .tech__badge {
+    filter: none;
+    opacity: 1;
   }
   .tech__badge {
+    display: grid;
+    place-items: center;
+    width: auto;
+    color: var(--brand);
     font-weight: 700;
     font-size: 0.95rem;
     letter-spacing: -0.02em;
   }
   .tech:hover,
   .tech:focus-visible {
-    color: var(--brand);
     border-color: var(--brand);
     transform: translateY(-4px) scale(1.08);
     box-shadow: 0 6px 16px rgb(0 0 0 / 0.12);
