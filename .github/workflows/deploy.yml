@@ -3,9 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  # Rebuild daily so new Medium stories appear without a push (06:00 WIB).
-  schedule:
-    - cron: '0 23 * * *'
   workflow_dispatch:
 
 permissions:
