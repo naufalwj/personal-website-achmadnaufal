@@ -14,6 +14,11 @@ export const CONTACT = {
   },
 };
 
+export const MEDIUM = {
+  username: 'anaufalwj',
+  href: 'https://medium.com/@anaufalwj',
+};
+
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },

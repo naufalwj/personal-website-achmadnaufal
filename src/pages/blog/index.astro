@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import BlogCard from '../../components/BlogCard.astro';
-import { getPosts } from '../../utils/content';
+import { getAllPosts } from '../../utils/content';
 
-const posts = await getPosts();
+const posts = await getAllPosts();
 ---
 
 <BaseLayout title="Blog" description="Notes on data, analytics, and business intelligence by Achmad Naufal.">

@@ -1,0 +1,108 @@
+import type { Loader } from 'astro/loaders';
+import { readFile, writeFile } from 'node:fs/promises';
+
+/** Last good copy of the feed, committed so a build never ships an empty blog. */
+const SNAPSHOT = new URL('../data/medium-feed.xml', import.meta.url);
+
+/**
+ * Content loader for a Medium author's RSS feed (newest 10 stories).
+ * Runs at build time, so the deployed site is static; the scheduled deploy
+ * workflow rebuilds daily to pick up new stories.
+ *
+ * Every good fetch is saved to src/data/medium-feed.xml. When Medium can't be
+ * reached (offline, or it refuses the build server) the build uses that saved
+ * copy instead, so the blog never goes empty.
+ */
+export function mediumLoader(username: string): Loader {
+  const feed = `https://medium.com/feed/@${username}`;
+  return {
+    name: 'medium-feed',
+    load: async ({ store, logger, parseData, generateDigest }) => {
+      let xml: string;
+      try {
+        const res = await fetch(feed, { headers: { accept: 'application/rss+xml, text/xml' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        xml = await res.text();
+        if (!xml.includes('<rss')) throw new Error('not an RSS feed');
+        await writeFile(SNAPSHOT, xml).catch(() => {});
+      } catch (err) {
+        logger.warn(`Could not fetch ${feed} (${(err as Error).message}); using the saved copy`);
+        try {
+          xml = await readFile(SNAPSHOT, 'utf8');
+        } catch {
+          logger.warn('No saved copy of the Medium feed yet');
+          return;
+        }
+      }
+
+      store.clear();
+      for (const item of xml.split('<item>').slice(1)) {
+        const raw = parseItem(item);
+        if (!raw) continue;
+        const data = await parseData({ id: raw.id, data: raw });
+        store.set({ id: raw.id, data, digest: generateDigest(data) });
+      }
+      logger.info(`Loaded ${store.keys().length} Medium stories`);
+    },
+  };
+}
+
+function tag(xml: string, name: string): string | undefined {
+  const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
+  return m ? unwrap(m[1]) : undefined;
+}
+
+function unwrap(s: string): string {
+  return s.replace(/^\s*<!\[CDATA\[/, '').replace(/\]\]>\s*$/, '').trim();
+}
+
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+function decode(s: string): string {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e: string) => {
+    if (e[0] === '#') {
+      const code = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+    }
+    return ENTITIES[e.toLowerCase()] ?? m;
+  });
+}
+
+function text(html: string): string {
+  return decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+}
+
+function clip(s: string, max = 180): string {
+  if (s.length <= max) return s;
+  return s.slice(0, s.lastIndexOf(' ', max)).replace(/[,;:.\s]+$/, '') + '…';
+}
+
+function parseItem(item: string) {
+  const title = tag(item, 'title');
+  const link = tag(item, 'link');
+  const pubDate = tag(item, 'pubDate');
+  if (!title || !link || !pubDate) return undefined;
+
+  const body = tag(item, 'content:encoded') ?? '';
+  // Medium puts a story's subtitle first, as an <h3>/<h4>; that is the summary.
+  // Without one, use the opening paragraph.
+  const subtitle = body.match(/^\s*<h[34][^>]*>([\s\S]*?)<\/h[34]>/);
+  const firstP = body.match(/<p[^>]*>([\s\S]*?)<\/p>/);
+  const summary = clip(text(subtitle?.[1] ?? firstP?.[1] ?? ''));
+
+  const img = body.match(/<img[^>]+src="([^"]+)"/);
+  const guid = tag(item, 'guid') ?? link;
+  const id = guid.split('/').pop() || guid;
+  const categories = [...item.matchAll(/<category>([\s\S]*?)<\/category>/g)].map((m) => unwrap(m[1]));
+  const words = text(body).split(' ').filter(Boolean).length;
+
+  return {
+    id,
+    title: decode(title),
+    url: link.split('?')[0],
+    pubDate,
+    summary,
+    cover: img?.[1],
+    tags: categories,
+    minutes: Math.max(1, Math.round(words / 220)),
+  };
+}

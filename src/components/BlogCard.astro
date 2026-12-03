@@ -1,33 +1,39 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import Cover from './Cover.astro';
 import ArrowLink from './ArrowLink.astro';
-import { readingTime } from '../utils/content';
+import type { PostCard } from '../utils/content';
 import { url } from '../utils/url';
 
 interface Props {
-  post: CollectionEntry<'blog'>;
+  post: PostCard;
 }
 
 const { post } = Astro.props;
-const href = `/blog/${post.id}/`;
-const minutes = readingTime(post.body);
+const href = url(post.href);
+const ext = post.external ? { target: '_blank', rel: 'noopener' } : {};
 ---
 
 <article class="blog-card">
-  <a href={url(href)} tabindex="-1" aria-hidden="true" class="blog-card__media">
-    <Cover image={post.data.cover} alt={post.data.coverAlt} label={post.data.title} ratio="405 / 300" />
+  <a href={href} {...ext} tabindex="-1" aria-hidden="true" class="blog-card__media">
+    <Cover image={post.cover} src={post.coverUrl} alt={post.coverAlt} label={post.title} ratio="405 / 300" />
   </a>
   <div class="blog-card__body">
     <div class="blog-card__info">
-      <span class="tag">{post.data.category}</span>
-      <span class="text-small blog-card__meta">{minutes} min read</span>
-      {post.data.draft && <span class="tag">Draft</span>}
+      <span class="tag">{post.category}</span>
+      <span class="text-small blog-card__meta">{post.minutes} min read</span>
+      {post.draft && <span class="tag">Draft</span>}
     </div>
-    <h3 class="h5"><a href={url(href)}>{post.data.title}</a></h3>
-    <p>{post.data.description}</p>
+    <h3 class="h5">
+      <a href={href} {...ext}>
+        {post.title}
+        {post.external && <span class="visually-hidden"> (on Medium, opens in a new tab)</span>}
+      </a>
+    </h3>
+    <p>{post.summary}</p>
   </div>
-  <ArrowLink href={href} context={post.data.title}>Read more</ArrowLink>
+  <ArrowLink href={post.href} context={post.title} external={post.external}>
+    {post.external ? 'Read on Medium' : 'Read more'}
+  </ArrowLink>
 </article>
 
 <style>

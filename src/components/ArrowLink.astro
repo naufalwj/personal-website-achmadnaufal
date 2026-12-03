@@ -8,14 +8,17 @@ interface Props {
   context?: string;
   /** Point the chevron left, for "back to" links. */
   back?: boolean;
+  /** Open in a new tab (off-site links). */
+  external?: boolean;
 }
 
-const { href, context, back = false } = Astro.props;
+const { href, context, back = false, external = false } = Astro.props;
 ---
 
-<a class:list={["arrow-link", { "arrow-link--back": back }]} href={url(href)}>
+<a class:list={["arrow-link", { "arrow-link--back": back }]} href={url(href)} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
   <span><slot /></span>
   {context && <span class="visually-hidden">: {context}</span>}
+  {external && <span class="visually-hidden"> (opens in a new tab)</span>}
   <img src={chevron.src} alt="" width="24" height="24" />
 </a>
 

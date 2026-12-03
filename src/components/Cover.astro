@@ -4,6 +4,8 @@ import { Image } from 'astro:assets';
 
 interface Props {
   image?: ImageMetadata;
+  /** A remote image URL (e.g. a Medium cover), used when there is no local image. */
+  src?: string;
   alt?: string;
   /** Text for the typographic fallback when an entry has no cover image. */
   label: string;
@@ -16,6 +18,7 @@ interface Props {
 
 const {
   image,
+  src,
   alt = '',
   label,
   ratio = '16 / 10',
@@ -35,6 +38,8 @@ const {
         sizes={sizes}
         loading={eager ? 'eager' : 'lazy'}
       />
+    ) : src ? (
+      <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />
     ) : (
       <div class="cover__fallback" aria-hidden="true">
         <span>{label}</span>

@@ -1,3 +1,4 @@
+import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 const visible = ({ data }: { data: { draft: boolean } }) => !import.meta.env.PROD || !data.draft;
@@ -22,4 +23,60 @@ export function readingTime(body: string | undefined): number {
 
 export function formatDate(date: Date): string {
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/** One blog card, from a local Markdown post or a Medium story. */
+export interface PostCard {
+  id: string;
+  title: string;
+  summary: string;
+  date: Date;
+  category: string;
+  minutes: number;
+  href: string;
+  /** True for Medium stories: the card links off-site. */
+  external: boolean;
+  cover?: ImageMetadata;
+  coverUrl?: string;
+  coverAlt?: string;
+  draft?: boolean;
+}
+
+const ACRONYMS = new Set(['sql', 'bi', 'etl', 'ai', 'ml', 'kpi', 'gcp', 'aws']);
+function tagLabel(tag: string | undefined): string {
+  if (!tag) return 'Medium';
+  return tag
+    .split('-')
+    .map((w) => (ACRONYMS.has(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
+    .join(' ');
+}
+
+/** Local posts and Medium stories together, newest first. */
+export async function getAllPosts(): Promise<PostCard[]> {
+  const local: PostCard[] = (await getPosts()).map((p) => ({
+    id: p.id,
+    title: p.data.title,
+    summary: p.data.description,
+    date: p.data.pubDate,
+    category: p.data.category,
+    minutes: readingTime(p.body),
+    href: `/blog/${p.id}/`,
+    external: false,
+    cover: p.data.cover,
+    coverAlt: p.data.coverAlt,
+    draft: p.data.draft,
+  }));
+  const medium: PostCard[] = (await getCollection('medium')).map((s) => ({
+    id: s.id,
+    title: s.data.title,
+    summary: s.data.summary,
+    date: s.data.pubDate,
+    category: tagLabel(s.data.tags[0]),
+    minutes: s.data.minutes,
+    href: s.data.url,
+    external: true,
+    coverUrl: s.data.cover,
+    coverAlt: '',
+  }));
+  return [...local, ...medium].sort((a, b) => b.date.valueOf() - a.date.valueOf());
 }

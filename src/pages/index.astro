@@ -7,14 +7,14 @@ import Cover from '../components/Cover.astro';
 import BlogCard from '../components/BlogCard.astro';
 import portrait from '../assets/portrait.png';
 import cube from '../assets/icons/cube.svg';
-import { getPosts, getProjects } from '../utils/content';
+import { getAllPosts, getProjects } from '../utils/content';
 
 const projects = await getProjects();
 const featured = (projects.some((p) => p.data.featured)
   ? projects.filter((p) => p.data.featured)
   : projects
 ).slice(0, 3);
-const posts = (await getPosts()).slice(0, 3);
+const posts = (await getAllPosts()).slice(0, 3);
 ---
 
 <BaseLayout>
