@@ -76,9 +76,19 @@ function clip(s: string, max = 180): string {
   return s.slice(0, s.lastIndexOf(' ', max)).replace(/[,;:.\s]+$/, '') + '…';
 }
 
+/** Only https links reach the page: a javascript: or data: URL in the feed is dropped. */
+function httpsUrl(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  try {
+    return new URL(value).protocol === 'https:' ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function parseItem(item: string) {
   const title = tag(item, 'title');
-  const link = tag(item, 'link');
+  const link = httpsUrl(tag(item, 'link'));
   const pubDate = tag(item, 'pubDate');
   if (!title || !link || !pubDate) return undefined;
 
@@ -101,7 +111,7 @@ function parseItem(item: string) {
     url: link.split('?')[0],
     pubDate,
     summary,
-    cover: img?.[1],
+    cover: httpsUrl(img?.[1]),
     tags: categories,
     minutes: Math.max(1, Math.round(words / 220)),
   };

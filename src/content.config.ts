@@ -43,10 +43,10 @@ const medium = defineCollection({
   loader: mediumLoader(MEDIUM.username),
   schema: z.object({
     title: z.string(),
-    url: z.url(),
+    url: z.url({ protocol: /^https$/ }),
     pubDate: z.coerce.date(),
     summary: z.string(),
-    cover: z.url().optional(),
+    cover: z.url({ protocol: /^https$/ }).optional(),
     tags: z.array(z.string()).default([]),
     minutes: z.number(),
   }),
