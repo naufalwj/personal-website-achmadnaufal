@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib';
+
+const stack = {
+  Languages: ['Python', 'SQL', 'R'],
+  'Data & Cloud': ['PostgreSQL', 'MySQL', 'Google BigQuery', 'GCP', 'Microsoft Azure', 'Amazon S3', 'Firebase', 'PySpark'],
+  Visualization: ['Tableau', 'Power BI', 'Looker Studio', 'Metabase', 'Google Analytics', 'Excel / Sheets'],
+  'Tools & Platforms': ['GitHub', 'Heroku', 'Jira', 'Confluence', 'Airtable', 'Mixpanel', 'Algolia', 'Zendesk', 'Google Ads', 'Meta Ads', 'GMC', 'GSC'],
+};
+
+const experience = [
+  {
+    role: 'Data Analyst',
+    org: 'Novelship',
+    period: '2022 – Present',
+    points: [
+      'Owned ~85% of the data handled by the data team; built 70+ Python ETL jobs integrating 15+ sources.',
+      'Designed 50+ automated reporting pipelines, giving 5+ departments faster insights.',
+      'Built ads data ETL from 5+ sources, supporting a >200% sales increase in peak season.',
+      'Supported fraud detection with finance: 1,000+ fraudulent sales flagged, >25k SGD saved.',
+      'Automated customer-service reporting, doubling the team’s efficiency.',
+      'Built and maintain 30+ Tableau dashboards used in daily and weekly meetings.',
+    ],
+  },
+  {
+    role: 'Junior Data Scientist',
+    org: 'AsetKu',
+    period: '2021 – 2022',
+    points: [
+      'Built an NLP Telegram bot flagging abusive messages (80% accuracy, 1,000+ messages/day), cutting abuse reports by 90%.',
+      'Built an Apache Superset dashboard on customer behavior, saving 10 hours of analysis per week.',
+      'Built broadcast tooling reaching 20k+ users per day across 5 groups.',
+      'Automated Google Sheets reporting on 20k+ users’ interaction patterns for targeted marketing.',
+    ],
+  },
+  {
+    role: 'Master Teacher, Mathematics',
+    org: 'Ruangguru',
+    period: '2021',
+    points: ['Created 200+ math video discussions accessed by over 1 million students.'],
+  },
+];
+
+const education = [
+  {
+    title: 'Hacktiv8 — Data Science Bootcamp',
+    period: '2021',
+    detail: 'Intensive 12-week bootcamp (score 94.21). Final project: weapon image detection with a pretrained ResNet50 model.',
+  },
+  {
+    title: 'Universitas Negeri Malang — BS Mathematics',
+    period: '2017',
+    detail: 'GPA 3.59. Final project: a checkers game using the alpha-beta pruning algorithm, published in the INTENSIF journal (2021).',
+  },
+];
+---
+
+<Base title="About" description="Experience, education, and tech stack of Achmad Naufal Wijaya J.">
+  <section class="section container">
+    <h1>About</h1>
+    <p class="muted" style="max-width:44rem">
+      I build ELT pipelines, data models, and dashboards that help teams make decisions faster. Based in Malang, Indonesia.
+    </p>
+
+    <h2 style="margin-top:4rem">Experience</h2>
+    {
+      experience.map((e) => (
+        <div class="about-grid">
+          <div>
+            <strong>{e.org}</strong>
+            <div class="muted small">{e.period}</div>
+          </div>
+          <div>
+            <h3>{e.role}</h3>
+            <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </div>
+      ))
+    }
+
+    <h2 style="margin-top:4rem">Education</h2>
+    {
+      education.map((e) => (
+        <div class="about-grid">
+          <div class="muted small">{e.period}</div>
+          <div>
+            <h3>{e.title}</h3>
+            <p class="muted" style="margin:0">{e.detail}</p>
+          </div>
+        </div>
+      ))
+    }
+
+    <h2 style="margin-top:4rem">Tech Stack</h2>
+    {
+      Object.entries(stack).map(([group, items]) => (
+        <div class="about-grid">
+          <strong>{group}</strong>
+          <div class="chips">{items.map((i) => <span>{i}</span>)}</div>
+        </div>
+      ))
+    }
+
+    <h2 style="margin-top:4rem" id="contact">Let’s work together</h2>
+    <div class="contact">
+      <div><strong>Email</strong><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+      <div><strong>LinkedIn</strong><br /><a href={SITE.linkedin} target="_blank" rel="noopener">linkedin.com/in/achmadnaufalwj</a></div>
+    </div>
+  </section>
+</Base>

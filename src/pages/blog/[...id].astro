@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, formatDate, readTime, getPosts } from '../../lib';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+
+<Base title={p.data.title} description={p.data.description}>
+  <article class="section container prose">
+    <a class="small" href={url('/blog/')}>← All posts</a>
+    <h1 style="margin-top:1rem">{p.data.title}</h1>
+    <div class="meta">
+      <span class="tag">{p.data.category}</span>
+      <span class="muted">{formatDate(p.data.date)} · {readTime(p.body)}</span>
+    </div>
+    <Content />
+  </article>
+</Base>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, formatDate, readTime, getProjects, getPosts } from '../lib';
+
+const projects = await getProjects();
+const featured = (projects.filter((p) => p.data.featured).length
+  ? projects.filter((p) => p.data.featured)
+  : projects
+).slice(0, 3);
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<Base>
+  <section class="container hero">
+    <div>
+      <h1>Data Analytics &amp; Business Intelligence Engineer</h1>
+      <p>
+        Data analyst &amp; visualizations expert<br />
+        helping you turn complex data into<br />
+        clarity, strategy, and business-driving insights.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={url('/projects/')}>View projects</a>
+        <a class="btn" href={url('/about/')}>About me</a>
+      </div>
+    </div>
+    <img src={url('/images/naufal.webp')} alt="Portrait of Naufal" width="520" height="458" />
+  </section>
+
+  <section class="section intro">
+    <div class="container">
+      <h2>Hi, I’m Naufal — Data Analyst from Indonesia</h2>
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section class="section container">
+        <h2>Featured Project</h2>
+        <div class="feature" style="margin-top:3rem">
+          <a class="feature-image" href={url(`/projects/${featured[0].id}/`)}>
+            <h3>{featured[0].data.title}</h3>
+          </a>
+          <div class="feature-list">
+            {featured.map((p, i) => (
+              <div class="feature-item">
+                <span class="num">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{p.data.title}</h3>
+                  <p class="muted">{p.data.description}</p>
+                  <a class="link-arrow" href={url(`/projects/${p.id}/`)}>Learn more</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    posts.length > 0 && (
+      <section class="section container">
+        <div class="section-head">
+          <p class="eyebrow">Blog</p>
+          <h2>Notes on data, analytics, and engineering</h2>
+          <p class="muted">What I learn building pipelines, models, and dashboards.</p>
+        </div>
+        <div class="cards">
+          {posts.map((p) => (
+            <a class="card" href={url(`/blog/${p.id}/`)}>
+              <div class="card-image">{p.data.title}</div>
+              <div class="meta">
+                <span class="tag">{p.data.category}</span>
+                <span>{readTime(p.body)}</span>
+              </div>
+              <h3>{p.data.title}</h3>
+              <p class="muted">{p.data.description}</p>
+              <span class="link-arrow">Read more</span>
+            </a>
+          ))}
+        </div>
+        <div class="center">
+          <a class="btn" href={url('/blog/')}>View all</a>
+        </div>
+      </section>
+    )
+  }
+</Base>

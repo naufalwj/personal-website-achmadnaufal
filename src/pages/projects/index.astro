@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, formatDate, getProjects } from '../../lib';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Data engineering and analytics projects by Naufal.">
+  <section class="section container">
+    <h1>Projects</h1>
+    <div class="list" style="margin-top:3rem">
+      {
+        projects.map((p) => (
+          <article class="list-item">
+            <a href={url(`/projects/${p.id}/`)}>
+              <div class="meta">
+                {p.data.tags.map((t) => <span class="tag">{t}</span>)}
+                <span class="muted">{formatDate(p.data.date)}</span>
+              </div>
+              <h3>{p.data.title}</h3>
+              <p class="muted">{p.data.description}</p>
+            </a>
+          </article>
+        ))
+      }
+      {projects.length === 0 && <p class="muted">Projects coming soon.</p>}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url, formatDate, readTime, getPosts } from '../../lib';
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="Writing on data, analytics, and engineering by Naufal.">
+  <section class="section container">
+    <h1>Blog</h1>
+    <div class="list" style="margin-top:3rem">
+      {
+        posts.map((p) => (
+          <article class="list-item">
+            <a href={url(`/blog/${p.id}/`)}>
+              <div class="meta">
+                <span class="tag">{p.data.category}</span>
+                <span class="muted">{formatDate(p.data.date)} · {readTime(p.body)}</span>
+              </div>
+              <h3>{p.data.title}</h3>
+              <p class="muted">{p.data.description}</p>
+            </a>
+          </article>
+        ))
+      }
+      {posts.length === 0 && <p class="muted">Posts coming soon.</p>}
+    </div>
+  </section>
+</Base>
