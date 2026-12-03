@@ -1,0 +1,131 @@
+---
+// Brand icon for a tool, from Simple Icons (inlined at build time, no runtime requests).
+// Tools Simple Icons doesn't cover get a text badge in the brand colour.
+import * as icons from 'simple-icons';
+
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+
+// Display name → Simple Icons slug.
+const SLUGS: Record<string, string> = {
+  Python: 'python',
+  R: 'r',
+  PostgreSQL: 'postgresql',
+  MySQL: 'mysql',
+  'Google BigQuery': 'googlebigquery',
+  GCP: 'googlecloud',
+  'Google Search Console': 'googlesearchconsole',
+  'Google Firebase': 'firebase',
+  'Google Ads': 'googleads',
+  'Meta Ads': 'meta',
+  Zendesk: 'zendesk',
+  Mixpanel: 'mixpanel',
+  Algolia: 'algolia',
+  'Google Analytics': 'googleanalytics',
+  'Google Looker Studio': 'looker',
+  Metabase: 'metabase',
+  Spreadsheets: 'googlesheets',
+  PySpark: 'apachespark',
+  GitHub: 'github',
+  Confluence: 'confluence',
+  Jira: 'jira',
+  Airtable: 'airtable',
+};
+
+// Fallback badges: short label + brand colour.
+const BADGES: Record<string, [string, string]> = {
+  SQL: ['SQL', '#336791'],
+  'Microsoft Azure': ['Az', '#0078D4'],
+  'Amazon S3': ['S3', '#569A31'],
+  'Google Merchant Center': ['GMC', '#4285F4'],
+  Tableau: ['Tb', '#E97627'],
+  'Power BI': ['BI', '#F2C811'],
+  Excel: ['X', '#217346'],
+  Heroku: ['H', '#430098'],
+};
+
+const slug = SLUGS[name];
+const icon = slug
+  ? Object.values(icons).find((i: any) => i?.slug === slug) as { path: string; hex: string } | undefined
+  : undefined;
+const [abbr, badgeColor] = BADGES[name] ?? [name.slice(0, 2), '#555555'];
+const color = icon ? `#${icon.hex}` : badgeColor;
+---
+
+<li class="tech" tabindex="0" style={`--brand:${color}`} aria-label={name}>
+  {
+    icon ? (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d={icon.path} />
+      </svg>
+    ) : (
+      <span class="tech__badge" aria-hidden="true">{abbr}</span>
+    )
+  }
+  <span class="tech__tip" role="tooltip">{name}</span>
+</li>
+
+<style>
+  .tech {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #e2e2e2;
+    background: #fff;
+    color: #222;
+    cursor: default;
+    transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    outline: none;
+  }
+  .tech svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+  }
+  .tech__badge {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+  }
+  .tech:hover,
+  .tech:focus-visible {
+    color: var(--brand);
+    border-color: var(--brand);
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.12);
+    z-index: 2;
+  }
+  .tech__tip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    background: #000;
+    color: #fff;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    padding: 0.3rem 0.6rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .tech:hover .tech__tip,
+  .tech:focus-visible .tech__tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tech,
+    .tech__tip {
+      transition: none;
+    }
+    .tech:hover,
+    .tech:focus-visible {
+      transform: none;
+    }
+  }
+</style>
