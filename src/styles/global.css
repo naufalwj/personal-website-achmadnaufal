@@ -73,11 +73,18 @@
 }
 
 /* Tech stack: real full-colour icons on light tiles (light in dark mode too,
-   so dark marks such as GitHub stay readable). */
+   so dark marks such as GitHub stay readable). The groups sit in one card in
+   the page's own colours, so the labels read on the inverse band. */
 .stack {
+  --line: color-mix(in oklab, var(--p-ink) 16%, transparent);
   display: grid;
   gap: var(--s-5);
   margin: 0;
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  background: var(--p-bg);
+  color: var(--p-ink);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--p-ink) 8%, transparent), 0 12px 32px rgb(0 0 0 / 0.12);
 }
 .stack__group {
   display: grid;
@@ -92,7 +99,8 @@
   padding-bottom: 0;
 }
 .stack__group dt {
-  color: var(--muted);
+  color: var(--p-ink);
+  font-weight: 600;
 }
 .stack__group dd {
   margin: 0;
@@ -127,6 +135,7 @@
   /* the phone copy is cut to the heading, so the whole stack fits one screen */
   .stack {
     gap: var(--s-3);
+    padding: var(--s-4);
   }
   .stack__group {
     gap: var(--s-2);
