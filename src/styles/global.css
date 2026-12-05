@@ -408,3 +408,15 @@
   color: #fff;
   font-size: 0.75rem;
 }
+
+/* The footer's logo: the WJ mark at 3x the nav size. */
+.footer .logo-mark {
+  width: 90px;
+  height: 90px;
+}
+@media (max-width: 639px) {
+  .footer .logo-mark {
+    width: 78px;
+    height: 78px;
+  }
+}

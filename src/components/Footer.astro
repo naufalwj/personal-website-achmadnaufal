@@ -1,5 +1,5 @@
 ---
-// footer.closing (taste-skill): row 1 the dealt close (close-photo), row 2 the
+// footer.closing (taste-skill): row 1 the close (heading and button), row 2 the
 // directory (footer-columns) and the legal row with the one photo-credits line.
 import Logo from './Logo.astro';
 import Credits from './Credits.astro';
@@ -7,12 +7,11 @@ import { CONTACT, SITE, SOCIALS } from '../consts';
 import { url } from '../utils/url';
 
 const year = new Date().getFullYear();
-const img = (f: string) => url(`/assets/img/${f}`);
 ---
 
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--photo">
+    <div class="closing__cta">
       <div class="section-head--split">
         <div>
           <h2 id="close-h">Lorem ipsum dolor sit amet</h2>
@@ -23,20 +22,6 @@ const img = (f: string) => url(`/assets/img/${f}`);
             ><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg
           ></a
         >
-      </div>
-      <div class="close__media">
-        <img
-          src={img('photo-f196893577.jpg')}
-          srcset={`${img('photo-f196893577-500.jpg')} 500w, ${img('photo-f196893577-960.jpg')} 960w, ${img('photo-f196893577.jpg')} 1280w`}
-          sizes="(max-width: 639px) 190vw, 1280px"
-          width="1280"
-          height="853"
-          alt="A finger pressing a key on a laptop keyboard on a wooden desk"
-          loading="lazy"
-          decoding="async"
-          data-source="stand-in"
-          data-subject="laptop keyboard"
-        />
       </div>
     </div>
     <div class="closing__links">
