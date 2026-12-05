@@ -4,6 +4,9 @@ import { z } from 'astro/zod';
 import { mediumLoader } from './loaders/medium';
 import { instagramLoader } from './loaders/instagram';
 import { MEDIUM } from './consts';
+import { STUDY_NAMES, TOOL_NAMES } from './data/tags';
+
+const unique = (list: string[]) => new Set(list).size === list.length;
 
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -12,7 +15,17 @@ const projects = defineCollection({
       title: z.string(),
       summary: z.string(),
       date: z.coerce.date(),
-      tags: z.array(z.string()).default([]),
+      /** Main study: at least one of the names in STUDIES (src/data/tags.ts). */
+      study: z
+        .array(z.enum(STUDY_NAMES))
+        .min(1, 'Give the project at least one study tag')
+        .refine(unique, 'A study tag is listed twice'),
+      /** Tools: 1 to 4 of the names in TOOLS (src/data/tags.ts). */
+      tools: z
+        .array(z.enum(TOOL_NAMES))
+        .min(1, 'Give the project at least one tool tag')
+        .max(4, 'A project has at most 4 tool tags')
+        .refine(unique, 'A tool tag is listed twice'),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       /** Shown in the "Featured Project" section on the home page. */

@@ -1,0 +1,24 @@
+---
+// One project tag as a coloured chip. Study tags (the main field) are bolder
+// and squarer than tool tags. With `href` the chip is a link.
+import { tagKind, tagVars } from '../data/tags';
+
+interface Props {
+  name: string;
+  href?: string;
+  count?: number;
+  current?: boolean;
+}
+const { name, href, count, current = false } = Astro.props;
+const kind = tagKind(name);
+const El = href ? 'a' : 'span';
+---
+
+<El
+  class:list={['tag', `tag--${kind}`, { 'tag--link': href }]}
+  style={tagVars(name)}
+  href={href}
+  aria-current={current ? 'page' : undefined}
+>
+  {name}{count !== undefined && <span class="tag__count">{count}</span>}
+</El>

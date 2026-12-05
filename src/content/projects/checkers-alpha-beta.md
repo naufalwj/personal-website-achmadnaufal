@@ -2,7 +2,8 @@
 title: Checkers Game with Alpha-Beta Pruning
 summary: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.
 date: 2021-08-01
-tags: [Artificial Intelligence, Algorithms, Mathematics]
+study: [Data Analysis]
+tools: [Python]
 featured: true
 ---
 

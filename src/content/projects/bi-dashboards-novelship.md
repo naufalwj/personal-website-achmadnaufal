@@ -2,7 +2,8 @@
 title: Business Intelligence Dashboards at Novelship
 summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
 date: 2022-01-01
-tags: [Tableau, Python, ETL, SQL]
+study: [Data Analysis]
+tools: [Tableau, Python, SQL]
 featured: true
 ---
 

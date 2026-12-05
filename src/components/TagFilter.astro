@@ -1,0 +1,31 @@
+---
+// The tag directory on the projects pages: every tag in use, by level,
+// each a link to the projects that carry it. `current` marks the open tag.
+import Tag from './Tag.astro';
+import { getProjectTags } from '../utils/content';
+import { url } from '../utils/url';
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const { study, tools } = await getProjectTags();
+---
+
+<nav class="tag-filter" aria-label="Filter projects by tag">
+  <div class="tag-filter__row">
+    <span class="t-label tag-filter__label">Study</span>
+    <ul class="tags">
+      <li>
+        <a class="tag tag--all" href={url('/projects/#all')} aria-current={current ? undefined : 'page'}>All</a>
+      </li>
+      {study.map((t) => <li><Tag name={t.name} href={url(`/projects/tag/${t.slug}/`)} count={t.count} current={t.slug === current} /></li>)}
+    </ul>
+  </div>
+  <div class="tag-filter__row">
+    <span class="t-label tag-filter__label">Tools</span>
+    <ul class="tags">
+      {tools.map((t) => <li><Tag name={t.name} href={url(`/projects/tag/${t.slug}/`)} count={t.count} current={t.slug === current} /></li>)}
+    </ul>
+  </div>
+</nav>

@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { STUDY_NAMES, TOOL_NAMES, tagSlug, type TagKind } from '../data/tags';
 
 const visible = ({ data }: { data: { draft: boolean } }) => !import.meta.env.PROD || !data.draft;
 
@@ -79,4 +80,25 @@ export async function getAllPosts(): Promise<PostCard[]> {
     coverAlt: '',
   }));
   return [...local, ...medium].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+}
+
+/** One tag in use, with how many published projects carry it. */
+export interface TagCount {
+  name: string;
+  slug: string;
+  kind: TagKind;
+  count: number;
+}
+
+/** The study and tool tags that published projects use, in the order of src/data/tags.ts. */
+export async function getProjectTags(): Promise<{ study: TagCount[]; tools: TagCount[] }> {
+  const projects = await getProjects();
+  const count = (names: readonly string[], kind: TagKind, pick: (p: CollectionEntry<'projects'>) => readonly string[]) =>
+    names
+      .map((name) => ({ name, slug: tagSlug(name), kind, count: projects.filter((p) => pick(p).includes(name)).length }))
+      .filter((t) => t.count > 0);
+  return {
+    study: count(STUDY_NAMES, 'study', (p) => p.data.study),
+    tools: count(TOOL_NAMES, 'tool', (p) => p.data.tools),
+  };
 }
