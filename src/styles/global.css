@@ -338,3 +338,73 @@
     flex: 1 0 auto;
   }
 }
+
+/* Social profile links (About hero). Icons take the text colour. */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.socials__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.socials__link svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: none;
+}
+.socials__link:hover span:not(.visually-hidden) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Instagram posts on the home page: a square grid, 3 across (2 on phones). */
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 639px) {
+  .insta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.insta-grid__item {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--line);
+}
+.insta-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur) var(--ease);
+}
+.insta-grid__item:hover img {
+  transform: scale(1.03);
+}
+.insta-grid__badge {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 0.75rem;
+}

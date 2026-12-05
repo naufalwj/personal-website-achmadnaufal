@@ -8,7 +8,8 @@ import Stack from '../components/Stack.astro';
 import Pic from '../components/Pic.astro';
 import { getAllPosts, getProjects } from '../utils/content';
 import { PHOTOS } from '../data/photos';
-import { CONTACT, MEDIUM } from '../consts';
+import { getCollection } from 'astro:content';
+import { CONTACT, INSTAGRAM, MEDIUM } from '../consts';
 import { url } from '../utils/url';
 
 const projects = await getProjects();
@@ -17,6 +18,7 @@ const featured = (projects.some((p) => p.data.featured)
   : projects
 ).slice(0, 3);
 const posts = (await getAllPosts()).slice(0, 3);
+const insta = (await getCollection('instagram')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const postSpan = posts.length === 1 ? 'span-12' : posts.length === 2 ? 'span-6' : 'span-4';
 const projectSpan = featured.length === 1 ? 'span-12' : featured.length === 2 ? 'span-6' : 'span-4';
 
@@ -176,6 +178,37 @@ const services = [
               <BlogCard post={post} class={postSpan} split={posts.length === 1} />
             ))}
           </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    insta.length > 0 && (
+      <section class="section" id="instagram" aria-labelledby="insta-h">
+        <div class="wrap">
+          <div class="section-head section-head--row">
+            <div>
+              <h2 id="insta-h">On Instagram</h2>
+              <p>The latest posts, straight from Instagram.</p>
+            </div>
+            {INSTAGRAM.username && (
+              <a class="link" href={`https://www.instagram.com/${INSTAGRAM.username}/`} rel="noopener">
+                @{INSTAGRAM.username}
+              </a>
+            )}
+          </div>
+          <ul class="insta-grid">
+            {insta.map((p) => (
+              <li>
+                <a class="insta-grid__item" href={p.data.url} target="_blank" rel="noopener">
+                  <img src={url(`/${p.data.image}`)} alt={p.data.caption || 'Instagram post'} loading="lazy" decoding="async" />
+                  {p.data.video && <span class="insta-grid__badge">Video</span>}
+                  <span class="visually-hidden"> (on Instagram, opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     )

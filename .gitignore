@@ -21,3 +21,6 @@ npm-debug.log*
 .taste-skill/
 dist-shot/
 shots/
+
+# Instagram images, downloaded at build time
+public/instagram/
