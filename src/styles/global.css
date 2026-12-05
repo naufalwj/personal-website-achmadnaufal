@@ -420,3 +420,27 @@
     height: 78px;
   }
 }
+
+/* Footer links: one group pushed to the right edge, open space between it and the logo. */
+.grid > .footer__nav {
+  grid-column: 5 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(40px, 5vw, 88px);
+}
+.footer__nav .footer__col {
+  flex: none;
+}
+@media (max-width: 1023px) {
+  .grid > .footer__nav {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 639px) {
+  .grid > .footer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-5);
+  }
+}
