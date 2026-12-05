@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { mediumLoader } from './loaders/medium';
+import { instagramLoader } from './loaders/instagram';
 import { MEDIUM } from './consts';
 
 const projects = defineCollection({
@@ -52,4 +53,17 @@ const medium = defineCollection({
   }),
 });
 
-export const collections = { projects, blog, medium };
+/** Newest Instagram posts, fetched at build time when INSTAGRAM_ACCESS_TOKEN is set. */
+const instagram = defineCollection({
+  loader: instagramLoader(6),
+  schema: z.object({
+    url: z.url({ protocol: /^https$/ }),
+    /** Path under public/, e.g. instagram/123.jpg */
+    image: z.string(),
+    caption: z.string(),
+    date: z.coerce.date(),
+    video: z.boolean(),
+  }),
+});
+
+export const collections = { projects, blog, medium, instagram };

@@ -3,7 +3,7 @@
 // directory (footer-columns) and the legal row with the one photo-credits line.
 import Logo from './Logo.astro';
 import Credits from './Credits.astro';
-import { CONTACT, MEDIUM, SITE } from '../consts';
+import { CONTACT, SITE, SOCIALS } from '../consts';
 import { url } from '../utils/url';
 
 const year = new Date().getFullYear();
@@ -62,8 +62,9 @@ const img = (f: string) => url(`/assets/img/${f}`);
         <div class="span-2 footer__col">
           <h3>Elsewhere</h3>
           <ul>
-            <li><a href={CONTACT.linkedin.href} rel="noopener">LinkedIn</a></li>
-            <li><a href={MEDIUM.href} rel="noopener">Medium</a></li>
+            {SOCIALS.map((s) => (
+              <li><a href={s.href} rel="noopener">{s.name}</a></li>
+            ))}
           </ul>
         </div>
         <div class="span-2 footer__col">

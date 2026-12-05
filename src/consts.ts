@@ -19,6 +19,30 @@ export const MEDIUM = {
   href: 'https://medium.com/@anaufalwj',
 };
 
+/**
+ * Instagram. Posts come from the Instagram API at build time (src/loaders/instagram.ts)
+ * when the INSTAGRAM_ACCESS_TOKEN secret is set. Put your handle here (without @)
+ * to also show an Instagram link in the footer and on the About page.
+ */
+export const INSTAGRAM = {
+  username: '',
+};
+
+export const GITHUB = {
+  username: 'naufalwj',
+  href: 'https://github.com/naufalwj',
+};
+
+/** Profiles listed in the footer and on the About page, in this order. */
+export const SOCIALS: { name: 'GitHub' | 'LinkedIn' | 'Medium' | 'Instagram'; href: string }[] = [
+  { name: 'GitHub', href: GITHUB.href },
+  { name: 'LinkedIn', href: CONTACT.linkedin.href },
+  { name: 'Medium', href: MEDIUM.href },
+  ...(INSTAGRAM.username
+    ? [{ name: 'Instagram' as const, href: `https://www.instagram.com/${INSTAGRAM.username}/` }]
+    : []),
+];
+
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },

@@ -1,11 +1,10 @@
 ---
 // The client's own WJ logo, drawn as a mask so it takes the text colour in
-// light and dark mode, beside the name in the display face.
+// light and dark mode. The mark alone: the name is the link's accessible label.
 import { SITE } from '../consts';
 import { url } from '../utils/url';
 ---
 
-<a class="nav__logo" href={url('/')}>
+<a class="nav__logo" href={url('/')} aria-label={`${SITE.name}, home`}>
   <span class="logo-mark" aria-hidden="true" style={`--logo:url('${url('/assets/brand/wj-logo.png')}')`}></span>
-  {SITE.shortName}
 </a>
