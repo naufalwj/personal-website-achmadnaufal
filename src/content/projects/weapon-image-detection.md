@@ -2,7 +2,8 @@
 title: Weapon Image Detection with ResNet50
 summary: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.
 date: 2021-06-01
-tags: [Python, Deep Learning, Computer Vision]
+study: [Data Analysis]
+tools: [Python]
 featured: true
 ---
 

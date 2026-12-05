@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import TagFilter from '../../components/TagFilter.astro';
 import { getProjects } from '../../utils/content';
 import { CONTACT } from '../../consts';
 
@@ -31,6 +32,7 @@ const span = projects.length === 1 ? 'span-12' : projects.length % 3 === 0 ? 'sp
         <h2 id="all-h">Dolor sit amet</h2>
         <p>Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
       </div>
+      <TagFilter />
       <div class="grid">
         {projects.map((project) => <ProjectCard project={project} class={span} />)}
       </div>

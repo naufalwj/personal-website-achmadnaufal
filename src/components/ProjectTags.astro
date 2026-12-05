@@ -1,0 +1,20 @@
+---
+// A project's tags: its study tags first, then up to 4 tool tags.
+// Pass `links` to make each chip open that tag's project list.
+import Tag from './Tag.astro';
+import { tagSlug } from '../data/tags';
+import { url } from '../utils/url';
+
+interface Props {
+  study: readonly string[];
+  tools: readonly string[];
+  links?: boolean;
+}
+const { study, tools, links = false } = Astro.props;
+const href = (name: string) => (links ? url(`/projects/tag/${tagSlug(name)}/`) : undefined);
+---
+
+<ul class="tags" aria-label="Tags">
+  {study.map((name) => <li><Tag name={name} href={href(name)} /></li>)}
+  {tools.map((name) => <li><Tag name={name} href={href(name)} /></li>)}
+</ul>

@@ -1,0 +1,43 @@
+---
+// One page per tag in use: the projects that carry it.
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import Tag from '../../../components/Tag.astro';
+import TagFilter from '../../../components/TagFilter.astro';
+import { getProjects, getProjectTags } from '../../../utils/content';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  const { study, tools } = await getProjectTags();
+  return [...study, ...tools].map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      tag,
+      projects: projects.filter((p) =>
+        tag.kind === 'study' ? (p.data.study as readonly string[]).includes(tag.name) : (p.data.tools as readonly string[]).includes(tag.name),
+      ),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag, projects } = Astro.props;
+const span = projects.length === 1 ? 'span-6' : projects.length % 3 === 0 ? 'span-4' : 'span-6';
+const level = tag.kind === 'study' ? 'Study' : 'Tool';
+---
+
+<BaseLayout title={`${tag.name} projects`} description={`Projects by Achmad Naufal tagged ${tag.name}.`}>
+  <section class="section tag-page" aria-labelledby="tag-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="t-label tag-page__level">{level} <Tag name={tag.name} /></div>
+        <h1 id="tag-h">{tag.name}</h1>
+        <p>{projects.length} {projects.length === 1 ? 'project' : 'projects'} tagged {tag.name}.</p>
+      </div>
+      <TagFilter current={tag.slug} />
+      <div class="grid">
+        {projects.map((project) => <ProjectCard project={project} class={span} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
