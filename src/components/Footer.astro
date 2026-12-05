@@ -30,34 +30,36 @@ const year = new Date().getFullYear();
           <Logo />
           <p class="footer__lede">Lorem ipsum dolor sit amet.</p>
         </div>
-        <div class="span-2 footer__col">
-          <h3>Pages</h3>
-          <ul>
-            <li><a href={url('/')}>Home</a></li>
-            <li><a href={url('/about/')}>About</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Work</h3>
-          <ul>
-            <li><a href={url('/projects/')}>Projects</a></li>
-            <li><a href={url('/blog/')}>Blog</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Elsewhere</h3>
-          <ul>
-            {SOCIALS.map((s) => (
-              <li><a href={s.href} rel="noopener">{s.name}</a></li>
-            ))}
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h3>Contact</h3>
-          <ul>
-            <li><a href={`mailto:${CONTACT.email}`}>Email</a></li>
-          </ul>
-        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <div class="footer__col">
+            <h3>Pages</h3>
+            <ul>
+              <li><a href={url('/')}>Home</a></li>
+              <li><a href={url('/about/')}>About</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3>Work</h3>
+            <ul>
+              <li><a href={url('/projects/')}>Projects</a></li>
+              <li><a href={url('/blog/')}>Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3>Elsewhere</h3>
+            <ul>
+              {SOCIALS.map((s) => (
+                <li><a href={s.href} rel="noopener">{s.name}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3>Contact</h3>
+            <ul>
+              <li><a href={`mailto:${CONTACT.email}`}>Email</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
       <div class="footer__legal">
         <span>&copy; {year} {SITE.name}</span>
