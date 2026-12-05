@@ -445,8 +445,10 @@
   }
 }
 
-/* Project tags: coloured chips. Study tags (the main field) are bold and
-   square; tool tags are pills. Colours come from src/data/tags.ts. */
+/* Project tags: one pill shape, coloured by the tag's hue (--tag-hue, from
+   src/data/tags.ts). Study tags have a pale fill and an icon; tool tags are
+   outlined. Text is a dark shade of the hue (a light one in dark mode).
+   "All" has no hue and takes the grey default. */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -456,72 +458,72 @@
   list-style: none;
 }
 .tag {
-  position: relative;
+  --hue: var(--tag-hue, #6b7280);
   display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
-  height: 26px;
-  padding: 0 10px;
-  overflow: hidden;
-  border: 1px solid var(--tag-border, transparent);
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid;
   border-radius: 999px;
-  background: var(--tag-bg, var(--surface));
-  color: var(--tag-fg, var(--ink));
+  background: transparent;
   font-size: var(--t-label);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   text-decoration: none;
+  --tag-text: oklch(from var(--hue) 0.46 min(c, 0.15) h);
+  --tag-fill: oklch(from var(--hue) 0.95 min(c * 0.3, 0.04) h);
+  --tag-line: oklch(from var(--hue) 0.84 min(c * 0.6, 0.08) h);
+  color: var(--tag-text);
+  border-color: var(--tag-line);
 }
-.tag--study {
-  border-radius: 4px;
-  font-weight: 650;
-  letter-spacing: 0.01em;
+:root[data-theme='dark'] .tag {
+  --tag-text: oklch(from var(--hue) 0.84 min(c, 0.12) h);
+  --tag-fill: oklch(from var(--hue) 0.3 min(c * 0.5, 0.06) h);
+  --tag-line: oklch(from var(--hue) 0.45 min(c * 0.6, 0.08) h);
 }
-/* An accent stripe at the chip's start (Tableau's colours, AWS orange). */
-.tag[style*='--tag-accent'] {
-  padding-left: 15px;
+.tag--study,
+.tag--all {
+  border-color: transparent;
+  background: var(--tag-fill);
 }
-.tag[style*='--tag-accent']::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 5px;
-  background: var(--tag-accent);
+.tag__icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-left: -2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .tag__count {
-  font-weight: 500;
-  opacity: 0.75;
+  opacity: 0.7;
   font-variant-numeric: tabular-nums;
-}
-.tag--all {
-  border-color: var(--line-strong);
 }
 .tag--link {
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 .tag--link:hover,
 a.tag--all:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgb(0 0 0 / 0.15);
+  border-color: currentColor;
 }
 .tag:focus-visible {
   outline: 2px solid var(--action, #000);
   outline-offset: 2px;
 }
 .tag[aria-current='page'] {
-  box-shadow:
-    0 0 0 2px var(--bg),
-    0 0 0 4px var(--ink);
+  border-color: currentColor;
+  background: var(--tag-fill);
+  font-weight: 600;
 }
 @media (prefers-reduced-motion: reduce) {
-  .tag--link,
-  .tag--link:hover,
-  a.tag--all:hover {
+  .tag--link {
     transition: none;
-    transform: none;
   }
 }
 
