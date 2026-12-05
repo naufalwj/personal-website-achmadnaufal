@@ -1,10 +1,8 @@
 ---
 // footer.closing (taste-skill): row 1 the close (heading and button), row 2 the
-// directory (footer-columns) and the legal row with the one photo-credits line.
+// social links (one column, no heading) and the legal row.
 import Logo from './Logo.astro';
-import Credits from './Credits.astro';
 import { CONTACT, SITE, SOCIALS } from '../consts';
-import { url } from '../utils/url';
 
 const year = new Date().getFullYear();
 ---
@@ -32,38 +30,17 @@ const year = new Date().getFullYear();
         </div>
         <nav class="footer__nav" aria-label="Footer">
           <div class="footer__col">
-            <h3>Pages</h3>
-            <ul>
-              <li><a href={url('/')}>Home</a></li>
-              <li><a href={url('/about/')}>About</a></li>
-            </ul>
-          </div>
-          <div class="footer__col">
-            <h3>Work</h3>
-            <ul>
-              <li><a href={url('/projects/')}>Projects</a></li>
-              <li><a href={url('/blog/')}>Blog</a></li>
-            </ul>
-          </div>
-          <div class="footer__col">
-            <h3>Elsewhere</h3>
+            <h3 aria-hidden="true">&nbsp;</h3>
             <ul>
               {SOCIALS.map((s) => (
                 <li><a href={s.href} rel="noopener">{s.name}</a></li>
               ))}
             </ul>
           </div>
-          <div class="footer__col">
-            <h3>Contact</h3>
-            <ul>
-              <li><a href={`mailto:${CONTACT.email}`}>Email</a></li>
-            </ul>
-          </div>
         </nav>
       </div>
       <div class="footer__legal">
         <span>&copy; {year} {SITE.name}</span>
-        <Credits />
       </div>
     </div>
   </div>
