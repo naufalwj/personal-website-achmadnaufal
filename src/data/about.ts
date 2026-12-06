@@ -1,7 +1,9 @@
 import type { ImageMetadata } from 'astro';
-import novelship from '../assets/logos/novelship.png';
-import asetku from '../assets/logos/asetku.png';
-import ruangguru from '../assets/logos/ruangguru.png';
+// Company logos as one-colour masks (trimmed, transparent): the page paints
+// them in the text colour, so they follow light and dark mode.
+import novelship from '../assets/logos/novelship-mono.png';
+import asetku from '../assets/logos/asetku-mono.png';
+import ruangguru from '../assets/logos/ruangguru-mono.png';
 import hacktiv8 from '../assets/logos/hacktiv8.png';
 import um from '../assets/logos/um.png';
 
@@ -51,6 +53,7 @@ export interface Experience {
   role: string;
   company: string;
   period: string;
+  /** A one-colour mask: only its alpha channel is used. */
   logo: ImageMetadata;
   logoAlt: string;
   points: string[];

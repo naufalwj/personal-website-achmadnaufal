@@ -39,7 +39,7 @@ import { CONTACT } from '../consts';
           experience.map((job) => (
             <li>
               <div class="exp__who">
-                <Image class="exp__logo" src={job.logo} alt={job.logoAlt} width={56} height={56} densities={[1, 2]} />
+                <span class="exp__logo" role="img" aria-label={job.logoAlt} style={`--logo:url('${job.logo.src}')`} />
                 <div>
                   <h3 class="rows__name">{job.role}</h3>
                   <p class="exp__company">{job.company}</p>
@@ -113,7 +113,17 @@ import { CONTACT } from '../consts';
   .exp__company {
     color: var(--muted);
   }
-  :global(.exp__logo),
+  /* The company logo, painted in the text colour through its mask so it
+     follows light and dark mode; left-aligned in a fixed slot so the role
+     names line up. */
+  .exp__logo {
+    flex: none;
+    width: 96px;
+    height: 40px;
+    background: currentColor;
+    -webkit-mask: var(--logo) left center / contain no-repeat;
+    mask: var(--logo) left center / contain no-repeat;
+  }
   :global(.edu__logo) {
     border-radius: var(--r-sm);
     background: #fff;
@@ -123,12 +133,16 @@ import { CONTACT } from '../consts';
   .exp__points {
     grid-column: 1 / -1;
     margin: 0;
-    padding-left: calc(56px + var(--s-4));
+    padding-left: calc(96px + var(--s-4));
     display: grid;
     gap: var(--s-2);
     max-width: 80ch;
   }
   @media (max-width: 639px) {
+    .exp__logo {
+      width: 64px;
+      height: 32px;
+    }
     .exp__points {
       padding-left: 1.1em;
     }
