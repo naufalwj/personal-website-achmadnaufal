@@ -1,5 +1,5 @@
 ---
-// One post as an open tile: a Medium story (links to Medium) or a local post.
+// One post as an open tile: a local post, or a Medium story's one-minute preview.
 import { Image } from 'astro:assets';
 import type { PostCard } from '../utils/content';
 import { formatDate } from '../utils/content';
@@ -13,10 +13,9 @@ interface Props {
 }
 
 const { post, class: cls = 'span-4', split = false } = Astro.props;
-const ext = post.external ? { target: '_blank', rel: 'noopener' } : {};
 ---
 
-<a class:list={['tile', cls, { 'tile--split': split }]} href={url(post.href)} {...ext}>
+<a class:list={['tile', cls, { 'tile--split': split }]} href={url(post.href)}>
   <div class="tile__media">
     {
       post.cover ? (
@@ -35,7 +34,6 @@ const ext = post.external ? { target: '_blank', rel: 'noopener' } : {};
   <div class="tile__head">
     <h3>
       {post.title}
-      {post.external && <span class="visually-hidden"> (on Medium, opens in a new tab)</span>}
     </h3>
   </div>
   <p>{post.summary}</p>

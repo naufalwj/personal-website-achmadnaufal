@@ -274,6 +274,27 @@
   border-radius: var(--r-md);
 }
 
+/* A Medium story's page: its first minute, then the way to the full story. */
+.quick-read__label {
+  color: var(--muted);
+}
+.prose blockquote {
+  margin: 0;
+  padding-left: var(--s-4);
+  border-left: 2px solid var(--line-strong);
+  color: var(--muted);
+}
+.quick-read__more {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+  max-width: 62ch;
+  margin-top: var(--s-7);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
 /* Phone bar: the dark mode switch stays in the closed bar; the main action is
    the hero's first button, and in the open sheet. */
 @media (max-width: 639px) {
