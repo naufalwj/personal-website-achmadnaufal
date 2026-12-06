@@ -86,6 +86,56 @@ function httpsUrl(value: string | undefined): string | undefined {
   }
 }
 
+/** One block of a story's opening, as plain text (the page escapes it). */
+export type PreviewBlock =
+  | { type: 'p' | 'h' | 'quote' | 'pre'; text: string }
+  | { type: 'ul' | 'ol'; items: string[] };
+
+/** Words read in a minute; the same rate as the reading-time estimate. */
+const WORDS_PER_MINUTE = 220;
+
+/**
+ * The first minute of a story: whole blocks from the top until about 220
+ * words, so a paragraph is never cut mid-sentence. Text only, inline links and
+ * formatting dropped; pictures are skipped (the cover is shown above).
+ */
+function preview(body: string, skipSubtitle: boolean): PreviewBlock[] {
+  const blocks: PreviewBlock[] = [];
+  let words = 0;
+  const count = (s: string) => s.split(/\s+/).filter(Boolean).length;
+  const re = /<(p|h3|h4|blockquote|pre|ul|ol)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g;
+  let first = true;
+  for (const [, tagName, inner] of body.matchAll(re)) {
+    if (first && skipSubtitle && (tagName === 'h3' || tagName === 'h4')) {
+      first = false;
+      continue;
+    }
+    first = false;
+    let block: PreviewBlock;
+    if (tagName === 'ul' || tagName === 'ol') {
+      const items = [...inner.matchAll(/<li(?:\s[^>]*)?>([\s\S]*?)<\/li>/g)].map((m) => text(m[1])).filter(Boolean);
+      if (!items.length) continue;
+      block = { type: tagName, items };
+      words += count(items.join(' '));
+    } else if (tagName === 'pre') {
+      const code = decode(inner.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '')).replace(/\n{3,}/g, '\n\n').trim();
+      if (!code) continue;
+      block = { type: 'pre', text: code };
+      words += count(code);
+    } else {
+      const t = text(inner);
+      if (!t) continue;
+      block = { type: tagName === 'p' ? 'p' : tagName === 'blockquote' ? 'quote' : 'h', text: t };
+      words += count(t);
+    }
+    blocks.push(block);
+    if (words >= WORDS_PER_MINUTE) break;
+  }
+  // Never end the preview on a heading with nothing under it.
+  while (blocks.length && blocks[blocks.length - 1].type === 'h') blocks.pop();
+  return blocks;
+}
+
 function parseItem(item: string) {
   const title = tag(item, 'title');
   const link = httpsUrl(tag(item, 'link'));
@@ -104,15 +154,21 @@ function parseItem(item: string) {
   const id = guid.split('/').pop() || guid;
   const categories = [...item.matchAll(/<category>([\s\S]*?)<\/category>/g)].map((m) => unwrap(m[1]));
   const words = text(body).split(' ').filter(Boolean).length;
+  const url = link.split('?')[0];
+  // The page's address on this site: the story's own Medium slug.
+  const last = new URL(url).pathname.split('/').filter(Boolean).pop() ?? id;
+  const slug = last.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || id;
 
   return {
     id,
+    slug,
     title: decode(title),
-    url: link.split('?')[0],
+    url,
     pubDate,
     summary,
     cover: httpsUrl(img?.[1]),
     tags: categories,
-    minutes: Math.max(1, Math.round(words / 220)),
+    minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
+    preview: preview(body, Boolean(subtitle)),
   };
 }

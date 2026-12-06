@@ -35,8 +35,8 @@ export interface PostCard {
   category: string;
   minutes: number;
   href: string;
-  /** True for Medium stories: the card links off-site. */
-  external: boolean;
+  /** True for Medium stories: the card opens a one-minute preview here. */
+  fromMedium: boolean;
   cover?: ImageMetadata;
   coverUrl?: string;
   coverAlt?: string;
@@ -44,12 +44,19 @@ export interface PostCard {
 }
 
 const ACRONYMS = new Set(['sql', 'bi', 'etl', 'ai', 'ml', 'kpi', 'gcp', 'aws']);
-function tagLabel(tag: string | undefined): string {
+/** A Medium tag as a label: "data-analysis" → "Data Analysis". */
+export function tagLabel(tag: string | undefined): string {
   if (!tag) return 'Medium';
   return tag
     .split('-')
     .map((w) => (ACRONYMS.has(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
     .join(' ');
+}
+
+/** Medium stories, newest first. */
+export async function getMediumStories(): Promise<CollectionEntry<'medium'>[]> {
+  const entries = await getCollection('medium');
+  return entries.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
 /** Local posts and Medium stories together, newest first. */
@@ -62,7 +69,7 @@ export async function getAllPosts(): Promise<PostCard[]> {
     category: p.data.category,
     minutes: readingTime(p.body),
     href: `/blog/${p.id}/`,
-    external: false,
+    fromMedium: false,
     cover: p.data.cover,
     coverAlt: p.data.coverAlt,
     draft: p.data.draft,
@@ -74,8 +81,8 @@ export async function getAllPosts(): Promise<PostCard[]> {
     date: s.data.pubDate,
     category: tagLabel(s.data.tags[0]),
     minutes: s.data.minutes,
-    href: s.data.url,
-    external: true,
+    href: `/blog/${s.data.slug}/`,
+    fromMedium: true,
     coverUrl: s.data.cover,
     coverAlt: '',
   }));

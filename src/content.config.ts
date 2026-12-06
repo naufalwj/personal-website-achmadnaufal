@@ -63,6 +63,17 @@ const medium = defineCollection({
     cover: z.url({ protocol: /^https$/ }).optional(),
     tags: z.array(z.string()).default([]),
     minutes: z.number(),
+    /** The story's address on this site, /blog/<slug>/. */
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    /** The first minute of the story, shown on its page here. */
+    preview: z
+      .array(
+        z.union([
+          z.object({ type: z.enum(['p', 'h', 'quote', 'pre']), text: z.string() }),
+          z.object({ type: z.enum(['ul', 'ol']), items: z.array(z.string()) }),
+        ]),
+      )
+      .default([]),
   }),
 });
 
