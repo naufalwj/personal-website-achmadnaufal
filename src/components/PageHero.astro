@@ -3,7 +3,8 @@
 interface Props {
   title: string;
   lead: string;
-  facts?: { label: string; value: string }[];
+  /** `span`: columns of 12 the fact takes on wide screens (default 3). */
+  facts?: { label: string; value: string; span?: number }[];
 }
 const { title, lead, facts = [] } = Astro.props;
 ---
@@ -20,7 +21,7 @@ const { title, lead, facts = [] } = Astro.props;
         facts.length > 0 && (
           <dl class="hero__facts">
             {facts.map((f) => (
-              <div>
+              <div style={f.span ? `--fact-span:${f.span}` : undefined}>
                 <dt>{f.label}</dt>
                 <dd>{f.value}</dd>
               </div>
