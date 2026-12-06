@@ -1,8 +1,8 @@
 ---
 // footer.closing (taste-skill): row 1 the close (heading and button), row 2 the
-// social links (one column, no heading) and the legal row.
+// legal row: the copyright on the left, the WJ logo in the centre, the right empty.
 import Logo from './Logo.astro';
-import { CONTACT, SITE, SOCIALS } from '../consts';
+import { CONTACT, SITE } from '../consts';
 
 const year = new Date().getFullYear();
 ---
@@ -23,24 +23,9 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <Logo />
-          <p class="footer__lede">Lorem ipsum dolor sit amet.</p>
-        </div>
-        <nav class="footer__nav" aria-label="Footer">
-          <div class="footer__col">
-            <h3 aria-hidden="true">&nbsp;</h3>
-            <ul>
-              {SOCIALS.map((s) => (
-                <li><a href={s.href} rel="noopener">{s.name}</a></li>
-              ))}
-            </ul>
-          </div>
-        </nav>
-      </div>
-      <div class="footer__legal">
+      <div class="footer__legal footer__legal--centred">
         <span>&copy; {year} {SITE.name}</span>
+        <Logo />
       </div>
     </div>
   </div>
