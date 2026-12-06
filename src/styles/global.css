@@ -339,6 +339,17 @@
   }
 }
 
+/* Hero facts: each one starts at the top of its row; a fact can be wider
+   than the kit's 3 columns (--fact-span, set by PageHero). */
+.hero__facts > div {
+  align-content: start;
+}
+@media (min-width: 1024px) {
+  .hero__facts > div[style*='--fact-span'] {
+    grid-column: auto / span var(--fact-span);
+  }
+}
+
 /* Social profile links (About hero). Icons take the text colour. */
 .profile-links {
   display: flex;
