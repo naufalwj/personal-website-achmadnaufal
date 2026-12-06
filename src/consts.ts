@@ -22,10 +22,10 @@ export const MEDIUM = {
 /**
  * Instagram. Posts come from the Instagram API at build time (src/loaders/instagram.ts)
  * when the INSTAGRAM_ACCESS_TOKEN secret is set. Put your handle here (without @)
- * to also show an Instagram link in the footer and on the About page.
+ * to show an Instagram link on the About page and the @handle on the home page.
  */
 export const INSTAGRAM = {
-  username: '',
+  username: 'data.bullet',
 };
 
 export const GITHUB = {
@@ -33,7 +33,7 @@ export const GITHUB = {
   href: 'https://github.com/naufalwj',
 };
 
-/** Profiles listed in the footer and on the About page, in this order. */
+/** Profiles listed on the About page, in this order. */
 export const SOCIALS: { name: 'GitHub' | 'LinkedIn' | 'Medium' | 'Instagram'; href: string }[] = [
   { name: 'GitHub', href: GITHUB.href },
   { name: 'LinkedIn', href: CONTACT.linkedin.href },
