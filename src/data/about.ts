@@ -1,11 +1,11 @@
 import type { ImageMetadata } from 'astro';
-// Company logos as one-colour masks (trimmed, transparent): the page paints
+// Company and school logos as one-colour masks (trimmed, transparent): the page paints
 // them in the text colour, so they follow light and dark mode.
 import novelship from '../assets/logos/novelship-mono.png';
 import asetku from '../assets/logos/asetku-mono.png';
 import ruangguru from '../assets/logos/ruangguru-mono.png';
-import hacktiv8 from '../assets/logos/hacktiv8.png';
-import um from '../assets/logos/um.png';
+import hacktiv8 from '../assets/logos/hacktiv8-mono.png';
+import um from '../assets/logos/um-mono.png';
 
 // About-page data. Descriptions are lorem ipsum placeholders for now; names,
 // roles, dates and tools are real.
