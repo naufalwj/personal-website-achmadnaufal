@@ -340,7 +340,7 @@
 }
 
 /* Social profile links (About hero). Icons take the text colour. */
-.socials {
+.profile-links {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2) var(--s-5);
@@ -348,7 +348,7 @@
   padding: 0;
   list-style: none;
 }
-.socials__link {
+.profile-links__link {
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
@@ -356,13 +356,13 @@
   font-weight: 500;
   text-decoration: none;
 }
-.socials__link svg {
+.profile-links__link svg {
   width: 18px;
   height: 18px;
   fill: currentColor;
   flex: none;
 }
-.socials__link:hover span:not(.visually-hidden) {
+.profile-links__link:hover span:not(.visually-hidden) {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
