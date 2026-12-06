@@ -274,7 +274,21 @@
   border-radius: var(--r-md);
 }
 
-/* A Medium story's page: its first minute, then the way to the full story. */
+/* A Medium story's page: its first minute, then the way to the full story.
+   One centred column, wider than a local post's, with the page's margins on
+   either side. */
+.article--story {
+  --story-w: 860px;
+}
+.article--story > * {
+  width: 100%;
+  max-width: var(--story-w);
+  margin-inline: auto;
+}
+.article--story .article__head,
+.article--story .prose {
+  max-width: var(--story-w);
+}
 .quick-read__label {
   color: var(--muted);
 }
@@ -284,15 +298,52 @@
   border-left: 2px solid var(--line-strong);
   color: var(--muted);
 }
+/* The last block fades and blurs out, so the cut-off is plain to see. */
+.quick-read__tail {
+  position: relative;
+  user-select: none;
+}
+.quick-read__tail > * {
+  filter: blur(2.5px);
+}
+.quick-read__tail {
+  -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.85), transparent 95%);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.85), transparent 95%);
+}
+/* The card that sends the reader on: it starts right where the faded text ends. */
 .quick-read__more {
+  position: relative;
+  z-index: 1;
   display: grid;
-  justify-items: start;
+  justify-items: center;
   gap: var(--s-4);
-  max-width: 62ch;
-  margin-top: var(--s-7);
-  padding-top: var(--s-6);
-  border-top: 1px solid var(--line);
+  margin-top: calc(-1 * var(--s-2));
+  padding: var(--s-7) var(--s-6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  text-align: center;
+}
+.quick-read__more h2 {
+  font-size: var(--t-h3);
+  max-width: 24ch;
+}
+.quick-read__more p {
+  max-width: 52ch;
+  margin: 0;
   color: var(--muted);
+}
+@media (max-width: 639px) {
+  .quick-read__more {
+    padding: var(--s-6) var(--s-5);
+  }
+  .quick-read__more .btn {
+    width: 100%;
+    height: auto;
+    min-height: var(--btn-h);
+    padding-block: var(--s-3);
+    white-space: normal;
+  }
 }
 
 /* Phone bar: the dark mode switch stays in the closed bar; the main action is

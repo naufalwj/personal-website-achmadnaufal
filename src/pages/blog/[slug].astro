@@ -6,6 +6,7 @@ import type { GetStaticPaths } from 'astro';
 import { render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PreviewBlock from '../../components/PreviewBlock.astro';
 import { formatDate, getMediumStories, getPosts, readingTime, tagLabel } from '../../utils/content';
 import { url } from '../../utils/url';
 
@@ -28,6 +29,18 @@ type Props =
 
 const props = Astro.props;
 const Content = props.kind === 'local' ? (await render(props.post)).Content : null;
+// A story's preview: its closing text (paragraphs and headings, up to about
+// 40 words or 3 blocks; never a code block or a list) fades and blurs out above
+// the card that sends the reader on to Medium, so the cut-off is plain.
+const preview = props.kind === 'medium' ? props.story.data.preview : [];
+const words = (b: (typeof preview)[number]) => ('items' in b ? b.items.join(' ') : b.text).split(/\s+/).length;
+const prose = (b: (typeof preview)[number]) => b.type === 'p' || b.type === 'h' || b.type === 'quote';
+let cut = preview.length;
+for (let w = 0; cut > 1 && preview.length - cut < 3 && prose(preview[cut - 1]) && (w < 40 || preview[cut - 1].type === 'h'); )
+  w += words(preview[--cut]);
+if (cut === preview.length && cut > 1) cut--; // always fade at least the last block
+const shown = preview.slice(0, cut);
+const tail = preview.slice(cut);
 ---
 
 {
@@ -62,7 +75,7 @@ const Content = props.kind === 'local' ? (await render(props.post)).Content : nu
     </BaseLayout>
   ) : (
     <BaseLayout title={props.story.data.title} description={props.story.data.summary} ogType="article">
-      <article class="wrap article">
+      <article class="wrap article article--story">
         <header class="article__head">
           <a class="link" href={url('/blog/')}>All posts</a>
           <p class="tile__meta">
@@ -79,28 +92,19 @@ const Content = props.kind === 'local' ? (await render(props.post)).Content : nu
           </figure>
         )}
         <div class="prose quick-read">
-          <p class="quick-read__label t-label">1-minute read</p>
-          {props.story.data.preview.map((b) =>
-            'items' in b ? (
-              b.type === 'ol' ? (
-                <ol>{b.items.map((i: string) => <li>{i}</li>)}</ol>
-              ) : (
-                <ul>{b.items.map((i: string) => <li>{i}</li>)}</ul>
-              )
-            ) : b.type === 'h' ? (
-              <h3>{b.text}</h3>
-            ) : b.type === 'quote' ? (
-              <blockquote>{b.text}</blockquote>
-            ) : b.type === 'pre' ? (
-              <pre><code>{b.text}</code></pre>
-            ) : (
-              <p>{b.text}</p>
-            ),
+          <p class="quick-read__label t-label">The first minute of a {props.story.data.minutes} min read</p>
+          {shown.map((block) => <PreviewBlock block={block} />)}
+          {tail.length > 0 && (
+            <div class="quick-read__tail">
+              {tail.map((block) => <PreviewBlock block={block} />)}
+            </div>
           )}
         </div>
-        <div class="quick-read__more">
+        <aside class="quick-read__more" aria-labelledby="more-h">
+          <h2 id="more-h">The rest of this article is on Medium</h2>
           <p>
-            That was the first minute. The full article is a {props.story.data.minutes} min read on Medium.
+            You've read the first minute. The full article is a {props.story.data.minutes} min read, and you can
+            finish it on my Medium page.
           </p>
           <a class="btn btn--primary" href={props.story.data.url} target="_blank" rel="noopener">
             Go to my Medium to read the full article
@@ -110,7 +114,7 @@ const Content = props.kind === 'local' ? (await render(props.post)).Content : nu
               <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
             </svg>
           </a>
-        </div>
+        </aside>
       </article>
     </BaseLayout>
   )

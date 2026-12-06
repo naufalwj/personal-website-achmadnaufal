@@ -1,0 +1,28 @@
+---
+// One block of a Medium story's first minute (see src/loaders/medium.ts).
+// Text only: Astro escapes it, so no feed HTML reaches the page.
+import type { PreviewBlock } from '../loaders/medium';
+
+interface Props {
+  block: PreviewBlock;
+}
+const { block: b } = Astro.props;
+---
+
+{
+  'items' in b ? (
+    b.type === 'ol' ? (
+      <ol>{b.items.map((i) => <li>{i}</li>)}</ol>
+    ) : (
+      <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
+    )
+  ) : b.type === 'h' ? (
+    <h3>{b.text}</h3>
+  ) : b.type === 'quote' ? (
+    <blockquote>{b.text}</blockquote>
+  ) : b.type === 'pre' ? (
+    <pre><code>{b.text}</code></pre>
+  ) : (
+    <p>{b.text}</p>
+  )
+}
