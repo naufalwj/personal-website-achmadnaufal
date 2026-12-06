@@ -421,28 +421,18 @@
   }
 }
 
-/* Footer links: one group pushed to the right edge, open space between it and the logo. */
-.grid > .footer__nav {
-  grid-column: 5 / -1;
-  display: flex;
-  justify-content: flex-end;
-  gap: clamp(40px, 5vw, 88px);
+/* The legal row: copyright on the left, the logo in the centre, the right
+   column left empty so the logo sits on the page's centre line. */
+.footer__legal--centred {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
 }
-.footer__nav .footer__col {
-  flex: none;
+.footer__legal--centred > :first-child {
+  justify-self: start;
 }
-@media (max-width: 1023px) {
-  .grid > .footer__nav {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-  }
-}
-@media (max-width: 639px) {
-  .grid > .footer__nav {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--s-5);
-  }
+.footer__legal--centred .nav__logo {
+  color: var(--ink);
 }
 
 /* Project tags: one pill shape, coloured by the tag's hue (--tag-hue, from
