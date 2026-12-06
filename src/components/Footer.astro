@@ -1,32 +1,14 @@
 ---
-// footer.closing (taste-skill): row 1 the close (heading and button), row 2 the
-// legal row: the copyright on the left, the WJ logo in the centre, the right empty.
+// The site footer: one slim row, the copyright on the left and the WJ logo on the right.
 import Logo from './Logo.astro';
-import { CONTACT, SITE } from '../consts';
+import { SITE } from '../consts';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta">
-      <div class="section-head--split">
-        <div>
-          <h2 id="close-h">Lorem ipsum dolor sit amet</h2>
-          <p class="t-lead">Consectetur adipiscing elit, sed do eiusmod tempor.</p>
-        </div>
-        <a class="btn btn--primary" href={`mailto:${CONTACT.email}`}
-          >Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"
-            ><path class="m-arrow__stem" d="M1 6h8"></path><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"></path></svg
-          ></a
-        >
-      </div>
-    </div>
-    <div class="closing__links">
-      <div class="footer__legal footer__legal--centred">
-        <span>&copy; {year} {SITE.name}</span>
-        <Logo />
-      </div>
-    </div>
+<footer class="footer footer--slim">
+  <div class="wrap footer__row">
+    <span>&copy; {year} {SITE.name}</span>
+    <Logo />
   </div>
 </footer>
