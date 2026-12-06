@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Stack from '../components/Stack.astro';
@@ -68,7 +67,12 @@ import { CONTACT } from '../consts';
         {
           education.map((e) => (
             <article class="card span-6 edu">
-              <Image class="edu__logo" src={e.logo} alt={e.logoAlt} width={64} height={64} densities={[1, 2]} />
+              <span
+                class="edu__logo"
+                role="img"
+                aria-label={e.logoAlt}
+                style={`--logo:url('${e.logo.src}');aspect-ratio:${e.logo.width} / ${e.logo.height}`}
+              />
               <h3>{e.school}</h3>
               <p class="tile__meta">
                 <span>{e.year}</span>
@@ -124,11 +128,13 @@ import { CONTACT } from '../consts';
     -webkit-mask: var(--logo) center / contain no-repeat;
     mask: var(--logo) center / contain no-repeat;
   }
-  :global(.edu__logo) {
-    border-radius: var(--r-sm);
-    background: #fff;
-    object-fit: contain;
-    flex: none;
+  /* A school logo: the same one-colour mask, its own width at a fixed height. */
+  .edu__logo {
+    height: 48px;
+    max-width: 100%;
+    background: currentColor;
+    -webkit-mask: var(--logo) left center / contain no-repeat;
+    mask: var(--logo) left center / contain no-repeat;
   }
   .exp__points {
     grid-column: 1 / -1;
